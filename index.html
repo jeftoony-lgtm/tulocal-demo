@@ -758,8 +758,7 @@ body.v-demo .tryqr small{font-size:12px}
       <div class="box"><div class="bh"><h4>Recepción · pedidos</h4><span class="cnt" id="ordCnt"></span></div><p class="sub">Llegan solos desde las mesas (QR) y desde la web. Tocá el botón para avanzar el estado y el cliente lo ve en su celular.</p><div id="orders" class="olist"></div></div>
       <div class="box callbox"><div class="bh"><h4>Llamados al mozo</h4><span class="cnt" id="callCnt"></span></div><p class="sub">Cuando una mesa toca la campanita</p><div id="calls"></div></div>
     </div>
-    <div class="grid2">
-      <div class="box"><div class="bh"><h4>Repartos en vivo</h4><span class="cnt" id="dCnt"></span></div><p class="sub">Dónde está cada pedido de delivery</p><div id="dmap"></div><div id="dlist"></div></div>
+    <div style="margin-bottom:12px">
       <div class="box"><h4>Delivery</h4><p class="sub">Lo que ve el cliente al pedir desde la web</p>
         <label class="tg"><span><b>Delivery activo</b><small>Pausalo si la cocina está saturada</small></span><input type="checkbox" id="d-on" checked><i></i></label>
         <div class="dfield"><span><b>Costo de envío</b><small>Se suma a cada pedido</small></span><div class="money">$<input type="number" id="d-fee" value="80" min="0" step="10"></div></div>
@@ -1045,7 +1044,7 @@ function renderCheckout(){
 const etaMin=o=>o.status===2?Math.max(1,Math.ceil((1-o.prog)*12)):dset.eta;
 const etaTxt=o=>o.status===0?'Esperando que el local acepte tu pedido':o.status===1?`Lo están preparando · llega en unos ${dset.eta} min`:o.status===2?`El repartidor va en camino · llega en ${etaMin(o)} min`:'Entregado. ¡Buen provecho!';
 function dtracker(o){
-  return `<div class="tcard"><div class="th"><b>Pedido #${o.no}</b><span>${o.items.map(([id,q])=>q+'× '+BY[id].plain).join(' · ')}</span></div><div class="trk">${DSTEPS.map((x,i)=>`<div class="stp ${i<=o.status?'on':''}"><i></i>${x}</div>`).join('')}</div><div class="eta" data-eta="${o.no}">${etaTxt(o)}</div>${o.status>=1&&o.status<3?mapSVG([o],''):''}<div class="dpay">${o.paid?'Pagado con Mercado Pago':o.pay==='cash'?`Pagás ${fmt(totOf(o))} en efectivo al recibir`:'Pago por transferencia'} · ${esc(o.addr)}</div></div>`;
+  return `<div class="tcard"><div class="th"><b>Pedido #${o.no}</b><span>${o.items.map(([id,q])=>q+'× '+BY[id].plain).join(' · ')}</span></div><div class="trk">${DSTEPS.map((x,i)=>`<div class="stp ${i<=o.status?'on':''}"><i></i>${x}</div>`).join('')}</div><div class="eta" data-eta="${o.no}">${etaTxt(o)}</div><div class="dpay">${o.paid?'Pagado con Mercado Pago':o.pay==='cash'?`Pagás ${fmt(totOf(o))} en efectivo al recibir`:'Pago por transferencia'} · ${esc(o.addr)}</div></div>`;
 }
 function posAt(r,t){let L=0;const seg=[];for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);seg.push(d);L+=d}let x=t*L;for(let i=0;i<seg.length;i++){if(x<=seg[i]){const k=seg[i]?x/seg[i]:0;return[r[i][0]+(r[i+1][0]-r[i][0])*k,r[i][1]+(r[i+1][1]-r[i][1])*k]}x-=seg[i]}return r[r.length-1]}
 function mapSVG(list,theme){
@@ -1059,7 +1058,7 @@ function mapSVG(list,theme){
   list.forEach(o=>{const [x,y]=posAt(ROUTES[o.route||0],o.status===2?o.prog:0);g+=`<g class="cour" data-courier="${o.no}" transform="translate(${x},${y})"><circle class="r" r="7"/><circle class="c" r="6.5"/></g>`});
   return `<svg class="map ${theme}" viewBox="0 0 320 200">${g}</svg>`;
 }
-function renderDmap(){
+function renderDmap(){if(!document.getElementById('dmap'))return;
   const act=sent.filter(o=>isD(o)&&o.status>=1&&o.status<3);
   document.getElementById('dmap').innerHTML=mapSVG(act,'light');
   document.getElementById('dCnt').textContent=act.length?`${act.length} en curso`:'';
@@ -1138,7 +1137,7 @@ function renderRecep(){
 document.getElementById('orders').addEventListener('click',e=>{const x=e.target.closest('[data-cancel]');if(x){const i=sent.findIndex(o=>o.no==x.dataset.cancel);const o=sent.splice(i,1)[0];renderRecep();updateBottom();if(o.mine)toast(isD(o)?'El local no pudo tomar tu pedido. Si pagaste, se te devuelve.':(settings.waiter?'El local canceló el pedido. Llamá al mozo si fue un error.':'El local canceló el pedido. Acercate al mostrador si fue un error.'));if(sheetMode==='order'&&wrap.classList.contains('open'))renderOrder();return}const b=e.target.closest('[data-adv]');if(!b)return;advance(b.dataset.adv)});
 function advance(no){const o=sent.find(x=>x.no==no);if(!o||o.status>=3)return;o.status++;if(o.no===freshOrder)freshOrder=null;renderRecep();updateBottom();
   if(isD(o)&&o.status===2)o.prog=0;
-  if(o.mine&&!(!isD(o)&&!settings.waiter&&o.status===2))notify((isD(o)?['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido salió! Seguilo en el mapa','Pedido entregado. ¡Buen provecho!']:(settings.waiter?['','El mozo confirmó tu pedido: ya está en preparación','¡Tu pedido va en camino!','Pedido entregado. ¡Buen provecho!']:['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido está listo! Pasá a retirarlo por el mostrador','Pedido retirado. ¡Buen provecho!']))[o.status]);
+  if(o.mine&&!(!isD(o)&&!settings.waiter&&o.status===2))notify((isD(o)?['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido salió! El repartidor va en camino','Pedido entregado. ¡Buen provecho!']:(settings.waiter?['','El mozo confirmó tu pedido: ya está en preparación','¡Tu pedido va en camino!','Pedido entregado. ¡Buen provecho!']:['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido está listo! Pasá a retirarlo por el mostrador','Pedido retirado. ¡Buen provecho!']))[o.status]);
   if(sheetMode==='order'&&wrap.classList.contains('open'))renderOrder();
   if(o.mine&&!isD(o)&&!settings.waiter&&o.status===2)showReady(o)}
 document.getElementById('calls').addEventListener('click',e=>{const b=e.target.closest('[data-ack]');if(!b)return;const c=calls[+b.dataset.ack];c.done=true;if(c===freshCall)freshCall=null;renderRecep();
@@ -1424,7 +1423,7 @@ const PT={
 '¿Cómo pagás?':'Como você paga?','Tarjeta o QR · pagás ahora':'Cartão ou QR · paga agora','Efectivo':'Dinheiro','Pagás al recibir':'Paga ao receber','Transferencia':'Transferência','Te mandamos los datos por WhatsApp':'Mandamos os dados pelo WhatsApp',
 'Completá tu nombre y la dirección para el envío.':'Preencha seu nome e o endereço para a entrega.','Pedidos en curso':'Pedidos em andamento','El delivery está pausado en este momento.':'O delivery está pausado no momento.','Procesando el pago…':'Processando o pagamento…','(simulado para la demo)':'(simulado para a demo)',
 'Esperando que el local acepte tu pedido':'Esperando o restaurante aceitar seu pedido','Entregado. ¡Buen provecho!':'Entregue. Bom apetite!','Tu casa':'Sua casa',
-'El local aceptó tu pedido: ya lo están preparando':'O restaurante aceitou seu pedido: já estão preparando','¡Tu pedido salió! Seguilo en el mapa':'Seu pedido saiu! Acompanhe no mapa','Pedido entregado. ¡Buen provecho!':'Pedido entregue. Bom apetite!','Pedido retirado. ¡Buen provecho!':'Pedido retirado. Bom apetite!',
+'El local aceptó tu pedido: ya lo están preparando':'O restaurante aceitou seu pedido: já estão preparando','¡Tu pedido salió! El repartidor va en camino':'Seu pedido saiu! O entregador está a caminho','Pedido entregado. ¡Buen provecho!':'Pedido entregue. Bom apetite!','Pedido retirado. ¡Buen provecho!':'Pedido retirado. Bom apetite!',
 '¡Llegó tu pedido! Buen provecho':'Seu pedido chegou! Bom apetite','Pedido enviado: ya llegó a la cocina':'Pedido enviado: já chegou na cozinha',
 'El local canceló el pedido. Acercate al mostrador si fue un error.':'O restaurante cancelou o pedido. Vá ao balcão se foi um engano.','El local no pudo tomar tu pedido. Si pagaste, se te devuelve.':'O restaurante não conseguiu aceitar seu pedido. Se você pagou, será devolvido.',
 'Tu número de pedido':'Seu número de pedido','¡Tu pedido está listo!':'Seu pedido está pronto!','Pasá a retirarlo por el mostrador y mostrá este número.':'Retire no balcão e mostre este número.','Ya lo retiré':'Já retirei','Seguir mirando la carta':'Continuar vendo o cardápio','ahora':'agora',
