@@ -622,6 +622,42 @@ body.v-demo .tryqr .q{width:60px;padding:4px}
 body.v-demo .tryqr b{font-size:15px}
 body.v-demo .tryqr small{font-size:12px}
 @media (max-width:900px){body.v-mesa .stage{justify-items:stretch}body.v-mesa .phone-col{width:100%}}
+/* ---- ¿Le sumás algo? ---- */
+.ups{position:absolute;left:12px;right:12px;bottom:84px;z-index:13;display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:20px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.3,.3,1),opacity .25s;overflow:hidden}
+.ups.show{transform:none;opacity:1;pointer-events:auto}
+.site .ups{position:fixed;left:auto;right:28px;bottom:28px;width:390px;z-index:71}
+.ups-img{width:58px;height:58px;border-radius:14px;flex:none;background:radial-gradient(circle at 50% 70%,rgba(232,116,42,.55),transparent 70%),#2a1810;display:grid;place-items:center;color:#ffd9b8;font-family:Fraunces;font-style:italic;font-size:22px;overflow:hidden}
+.ups-img img{width:100%;height:100%;object-fit:cover}
+.ups-tx{flex:1;min-width:0}
+.ups-tx small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#c25a14}
+.ups-tx b{display:block;font-family:Fraunces;font-weight:500;font-size:18px;line-height:1.15;margin-top:2px}
+.ups-tx span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ups-bt{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.ups-add{background:var(--green);color:var(--cream);font-weight:700;font-size:13px;padding:9px 13px;border-radius:99px;white-space:nowrap}
+.ups-no{font-size:11.5px;color:var(--muted);padding:3px}
+.ups-bar{position:absolute;left:0;bottom:0;height:3px;background:#e8742a;width:100%;transform-origin:left}
+.ups.show .ups-bar{animation:upsbar 8s linear forwards}
+@keyframes upsbar{to{transform:scaleX(0)}}
+.upbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:28px;align-items:center;margin-bottom:12px;background:linear-gradient(120deg,#1f3b2d,#2c5240);position:relative;overflow:hidden}
+.upbox:after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,116,42,.35),transparent 70%)}
+.upbox .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#f3a46b}
+.up-big{display:block;font-family:Anton;font-weight:400;font-size:54px;line-height:1.05;margin-top:6px;color:#fff;transition:color .3s}
+.up-big.flash{color:#8fe39d}
+.upbox .l small{font-size:13px;color:rgba(242,235,221,.75)}
+.up-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.up-r div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.up-r small{display:block;font-size:11.5px;color:rgba(242,235,221,.65)}
+.up-r b{display:block;font-size:20px;font-weight:700;margin-top:3px}
+.up-r em{display:block;font-style:normal;font-size:12px;color:rgba(242,235,221,.75);margin-top:2px}
+@media (max-width:1180px){.upbox{grid-template-columns:1fr}.up-r{grid-template-columns:1fr 1fr 1fr}}
+/* ---- idioma ---- */
+.lang{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:2px;flex:none}
+.lang button{font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 8px;border-radius:99px;color:rgba(255,255,255,.7)}
+.lang button.on{background:#fff;color:var(--ink)}
+.mh-row{gap:8px}.mh-row .mh-logo small{display:none}.mh-row .mh-logo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snav .lang{background:#fff;border-color:var(--line)}
+.snav .lang button{color:var(--muted);padding:6px 10px}
+.snav .lang button.on{background:var(--green);color:var(--cream)}
 </style>
 </head>
 <body>
@@ -640,7 +676,7 @@ body.v-demo .tryqr small{font-size:12px}
   <header class="snav"><div class="sin">
     <a class="sbrand" href="#web"><span class="seal logo">TU<br>LOGO</span><span><b class="bn">Tu Local</b><small>Plaza de comidas · Tu ciudad</small></span></a>
     <nav><a data-sc="carta">Carta</a><a data-sc="nosotros">Nosotros</a><a data-sc="horarios">Horarios</a></nav>
-    <button class="status" id="sStatus"><span class="sd"></span><span id="sStTxt">Horarios</span></button>
+    <div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="pt">PT</button></div><button class="status" id="sStatus"><span class="sd"></span><span id="sStTxt">Horarios</span></button>
     <button class="scart" id="sCart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="sCartTxt">Tu pedido</span><b id="sCartN"></b></button>
   </div></header>
   <section class="shero"><div class="sin shero-in">
@@ -691,7 +727,7 @@ body.v-demo .tryqr small{font-size:12px}
       <div class="screen m-delivery" id="screen">
         <div class="feed" id="feed"></div>
         <div class="menu-head">
-          <div class="mh-row"><div class="mh-logo"><span class="bn">Tu Local</span><small>carta digital</small></div><button class="status" id="status"><span class="sd"></span><span id="stTxt">Horarios</span></button></div>
+          <div class="mh-row"><div class="mh-logo"><span class="bn">Tu Local</span><small>carta digital</small></div><div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="pt">PT</button></div><button class="status" id="status"><span class="sd"></span><span id="stTxt">Horarios</span></button></div>
           <div class="chips" id="chips"></div>
         </div>
         <div class="bottom"><button class="bell" id="bell" aria-label="Llamar al mozo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
@@ -699,6 +735,7 @@ body.v-demo .tryqr small{font-size:12px}
           <button class="orderbar" id="orderbar"><span id="obTxt">Tu pedido</span><span class="go" id="obGo">Ver pedido</span></button>
         </div>
         <div class="toast" id="toast"></div>
+        <div class="ups" id="ups"><div class="ups-img" id="upsImg"></div><div class="ups-tx"><small>¿Le sumás algo?</small><b id="upsName"></b><span id="upsWhy"></span></div><div class="ups-bt"><button class="ups-add" id="upsAdd"></button><button class="ups-no" id="upsNo">No, gracias</button></div><i class="ups-bar"></i></div>
         <div class="push" id="push"><span class="seal logo">TU<br>LOGO</span><div><p><b class="bn">Tu Local</b><span>ahora</span></p><strong id="pushT"></strong></div></div>
         <div class="ready-scr" id="readyScr"><div class="rs-ring"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rs-k">Tu número de pedido</p><b class="rs-no" id="rsNo">#13</b><h3>¡Tu pedido está listo!</h3><p class="t">Pasá a retirarlo por el mostrador y mostrá este número.</p><button class="cta" id="rsOk">Ya lo retiré</button><button class="rs-x" id="rsX">Seguir mirando la carta</button></div>
         <div class="scan" id="scan"><div class="scan-cam"></div><p class="scan-tx" id="scanTx">Apuntá la cámara al QR de la mesa<small>Sin descargar ninguna app</small></p>
@@ -731,6 +768,7 @@ body.v-demo .tryqr small{font-size:12px}
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="box dark upbox"><div class="l"><span class="k">Sugerencias automáticas · "¿Le sumás algo?"</span><b class="up-big" id="upAmt"></b><small>vendidos hoy gracias a las sugerencias, sin que nadie tenga que ofrecer nada</small></div><div class="up-r" id="upStats"></div></div>
     <div class="grid2">
       <div class="box"><h4>Cuánto tiempo miran cada plato</h4><p class="sub">Promedio de hoy, en segundos. En naranja, el que se está mirando ahora.</p><div id="bars"></div></div>
       <div class="box dark"><h4 id="liveH">Mesa 7 · en vivo</h4><p class="sub">Lo que este cliente está mirando, ahora mismo</p><div id="session"></div></div>
@@ -749,6 +787,7 @@ body.v-demo .tryqr small{font-size:12px}
         <label class="tg"><span><b>Comentarios de clientes</b><small>Pueden leer y dejar opiniones en cada plato</small></span><input type="checkbox" id="s-comments" checked><i></i></label>
         <label class="tg" id="tg-mod"><span><b>Aprobar antes de publicar</b><small>Ningún comentario aparece sin que lo apruebes</small></span><input type="checkbox" id="s-moderate" checked><i></i></label>
         <label class="tg"><span><b>Llamar al mozo</b><small>Si un día suman mozos: aparece la campanita en la mesa y el mozo toma el pedido</small></span><input type="checkbox" id="s-waiter"><i></i></label>
+        <label class="tg"><span><b>Sugerir acompañamientos</b><small>"¿Le sumás unas papas?" al agregar un plato</small></span><input type="checkbox" id="s-upsell" checked><i></i></label>
         <label class="tg"><span><b>Etiquetas destacadas</b><small>"Más pedido", "Favorito de la casa"…</small></span><input type="checkbox" id="s-badges" checked><i></i></label>
         <div class="mod" id="mod"></div>
       </div>
@@ -771,8 +810,8 @@ const ICON={
   moto:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h6l2-6h-4M15 6h3l2.5 8M5.5 17l3-6h5"/></svg>',
   up:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>'
 };
-const CATS=[['parrilla','Parrilla'],['minutas','Minutas'],['postres','Postres'],['bebidas','Bebidas']];
-const KIND={parrilla:'fire',minutas:'steam',postres:'sweet',bebidas:'wine'};
+const CATS=[['parrilla','Parrilla'],['minutas','Minutas'],['acomp','Guarniciones'],['postres','Postres'],['bebidas','Bebidas']];
+const KIND={parrilla:'fire',minutas:'steam',acomp:'steam',postres:'sweet',bebidas:'wine'};
 const ITEMS=[
  {id:'asado',img:'img/asado.jpg',pos:'58% 50%',cat:'parrilla',name:'Asado <em>de tira</em>',plain:'Asado de tira',desc:'El clásico de la casa, dorado lento sobre brasa de leña.',price:690,badge:'Más pedido',seed:{views:118,avg:9.8,adds:41,removes:3,likes:64},comments:[['Martina','El de siempre. Sigue igual de bueno.'],['Diego','Pedilo jugoso, no falla.']]},
  {id:'entrana',img:'img/entrana.jpg',pos:'52% 50%',cat:'parrilla',name:'<em>Entraña</em> a la brasa',plain:'Entraña',desc:'Tierna y jugosa, con sal gruesa y chimichurri de la casa.',price:790,seed:{views:96,avg:11.2,adds:22,removes:6,likes:38},comments:[['Lucía','La mejor entraña de la zona, sin discusión.']]},
@@ -781,11 +820,14 @@ const ITEMS=[
  {id:'pamplona',img:'img/pamplona.jpg',pos:'40% 50%',cat:'parrilla',name:'Pamplona <em>de cerdo</em>',plain:'Pamplona de cerdo',desc:'Rellena de jamón, queso, morrón y aceitunas.',price:560,seed:{views:64,avg:8.3,adds:12,removes:4,likes:22},comments:[]},
  {id:'milanesa',img:'img/milanesa.jpg',pos:'50% 50%',cat:'minutas',name:'Milanesa <em>napolitana</em>',plain:'Milanesa napolitana',desc:'Con jamón, muzzarella gratinada y papas fritas caseras.',price:590,seed:{views:80,avg:7.9,adds:19,removes:5,likes:30},comments:[['Sofi','Enorme. Vale cada peso.']]},
  {id:'chivito',img:'img/chivito.jpg',pos:'50% 50%',cat:'minutas',name:'Chivito <em>al plato</em>',plain:'Chivito al plato',desc:'Lomo, jamón, muzzarella, huevo, panceta, ensalada rusa y fritas.',price:720,badge:'Clásico uruguayo',seed:{views:85,avg:10.4,adds:17,removes:7,likes:35},comments:[]},
+ {id:'papas',cat:'acomp',name:'Papas <em>fritas</em>',plain:'Papas fritas',desc:'Caseras y crocantes, con sal gruesa.',price:180,seed:{views:44,avg:3.9,adds:31,removes:1,likes:18},comments:[]},
+ {id:'ensalada',cat:'acomp',name:'Ensalada <em>mixta</em>',plain:'Ensalada mixta',desc:'Lechuga, tomate y cebolla, recién cortados.',price:150,seed:{views:30,avg:3.1,adds:12,removes:1,likes:6},comments:[]},
  {id:'flan',img:'img/flan.jpg',pos:'50% 50%',cat:'postres',name:'Flan <em>casero</em>',plain:'Flan casero',desc:'Con dulce de leche y crema, como lo hacía la abuela.',price:260,badge:'Favorito de la casa',seed:{views:74,avg:8.8,adds:28,removes:2,likes:47},comments:[['Graciela','Vengo desde chica por este flan.']]},
  {id:'panqueques',img:'img/panqueques.jpg',pos:'50% 50%',cat:'postres',name:'Panqueques <em>con dulce</em>',plain:'Panqueques con dulce',desc:'Dulce de leche caliente, opcional con helado.',price:280,seed:{views:66,avg:7.2,adds:20,removes:3,likes:29},comments:[]},
  {id:'fierro',cat:'postres',name:'Martín <em>Fierro</em>',plain:'Martín Fierro',desc:'Queso colonia y dulce de membrillo.',price:240,seed:{views:41,avg:4.6,adds:7,removes:1,likes:11},comments:[]},
  {id:'tannat',img:'img/tannat.jpg',pos:'42% 50%',cat:'bebidas',name:'Tannat <em>de la casa</em>',plain:'Tannat de la casa',desc:'Copa de la uva insignia uruguaya, ideal con la parrilla.',price:220,seed:{views:52,avg:5.9,adds:18,removes:2,likes:16},comments:[]},
- {id:'limonada',img:'img/limonada.jpg',pos:'56% 50%',cat:'bebidas',name:'Limonada <em>con menta</em>',plain:'Limonada con menta',desc:'Exprimida en el momento, con jengibre.',price:190,seed:{views:39,avg:3.8,adds:14,removes:1,likes:9},comments:[]}
+ {id:'limonada',img:'img/limonada.jpg',pos:'56% 50%',cat:'bebidas',name:'Limonada <em>con menta</em>',plain:'Limonada con menta',desc:'Exprimida en el momento, con jengibre.',price:190,seed:{views:39,avg:3.8,adds:14,removes:1,likes:9},comments:[]},
+ {id:'cafe',cat:'bebidas',name:'Café <em>espresso</em>',plain:'Café espresso',desc:'Para cerrar bien la comida.',price:120,seed:{views:28,avg:2.6,adds:15,removes:0,likes:7},comments:[]}
 ];
 let BRAND='Tu Local';
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -795,7 +837,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 const sess={};ITEMS.forEach(i=>sess[i.id]={ms:0,cur:0,views:0,adds:0,removes:0,liked:false,long:false,last:0});
 const order={};const pending=[];const events=[];
-const settings={comments:true,moderate:true,badges:true,waiter:false};
+const settings={comments:true,moderate:true,badges:true,waiter:false,upsell:true};
 const startT=performance.now();
 let activeId=null,activeSince=0;
 
@@ -1109,6 +1151,7 @@ function renderComments(note){
 function refreshCmCount(id){const c=cards.find(c=>c.dataset.id===id);c.querySelector('.cm .n').textContent=BY[id].comments.length;const d=document.querySelector(`.dcard[data-dish="${id}"] .dcm`);if(d)d.textContent=cmLabel(id)}
 
 /* ---------- owner settings ---------- */
+const sU=document.getElementById('s-upsell');sU.addEventListener('change',()=>{settings.upsell=sU.checked;if(!sU.checked)hideUps()});
 const sC=document.getElementById('s-comments'),sM=document.getElementById('s-moderate'),sB=document.getElementById('s-badges'),sW=document.getElementById('s-waiter');
 function applySettings(){settings.comments=sC.checked;settings.moderate=sM.checked;settings.badges=sB.checked;settings.waiter=sW.checked;setSteps();
   screen.classList.toggle('no-waiter',!settings.waiter);document.body.classList.toggle('no-waiter',!settings.waiter);
@@ -1221,7 +1264,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 
 /* ---------- web de escritorio ---------- */
 const site=document.getElementById('site');
-function addItem(id){if(order[id]){openOrder();return}order[id]=1;sess[id].adds++;logEv(id,'add');updateOrder();if(view==='web'&&mqDesk.matches)toast(`${BY[id].plain} agregado a tu pedido`)}
+function addItem(id){if(order[id]){openOrder();return}order[id]=1;sess[id].adds++;logEv(id,'add');updateOrder();if(!offerUpsell(id)&&view==='web'&&mqDesk.matches)toast(`${BY[id].plain} agregado a tu pedido`)}
 function toggleLike(id){const s=sess[id];s.liked=!s.liked;const n=BY[id].seed.likes+(s.liked?1:0);
   document.querySelectorAll(`[data-like="${id}"],[data-like2="${id}"]`).forEach(b=>{b.classList.toggle('liked',s.liked);const x=b.querySelector('.n');if(x)x.textContent=n});renderLive()}
 const cmLabel=id=>{const n=BY[id].comments.length;return n?`${n} ${n===1?'comentario':'comentarios'}`:'Dejá tu comentario'};
@@ -1286,7 +1329,7 @@ document.getElementById('lgForm').addEventListener('submit',e=>{e.preventDefault
 document.getElementById('logout').addEventListener('click',()=>{logged=false;location.hash='#web'});
 function setMode(m){mode=m;document.body.classList.toggle('mode-mesa',m==='mesa');hideReady();if(m==='mesa')playScan();else stopScan();document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
   screen.classList.toggle('m-mesa',m==='mesa');screen.classList.toggle('m-delivery',m==='delivery');wrap.classList.remove('open');feed.scrollTo({top:0});updateBottom();renderLive()}
-function placeSheet(){const t=(view==='web'&&mqDesk.matches)?site:screen;if(wrap.parentNode!==t){wrap.classList.remove('open');t.appendChild(toastEl);t.appendChild(wrap)}}
+function placeSheet(){const t=(view==='web'&&mqDesk.matches)?site:screen;if(wrap.parentNode!==t){wrap.classList.remove('open');t.appendChild(toastEl);t.appendChild(wrap);t.appendChild(document.getElementById('ups'))}}
 function setView(v){if(v==='panel'&&!logged)v='acceso';view=v;['web','mesa','panel','demo','acceso'].forEach(x=>document.body.classList.toggle('v-'+x,x===v));document.body.classList.toggle('desk',mqDesk.matches);
   if(v!=='demo'){document.body.classList.remove('view-panel');document.querySelectorAll('.tabs button').forEach((x,i)=>x.classList.toggle('on',i===0))}
   if(v==='web')setMode('delivery');if(v==='mesa')setMode('mesa');
@@ -1322,6 +1365,100 @@ document.getElementById('rsX').addEventListener('click',hideReady);
 function autoRun(o){if(view==='demo'&&mqDesk.matches)return;
   setTimeout(()=>{if(o.status===0&&sent.includes(o))advance(o.no)},6000);
   setTimeout(()=>{if(o.status===1&&sent.includes(o))advance(o.no)},16000)}
+/* ---------- ¿Le sumás algo? ---------- */
+const PAIR={asado:'papas',entrana:'papas',parrillada:'tannat',chorizo:'papas',pamplona:'ensalada',milanesa:'limonada',chivito:'limonada',flan:'cafe',panqueques:'cafe',fierro:'cafe'};
+const upsEl=document.getElementById('ups');const ups={shown:61,acc:23,amt:4300,top:{},asked:new Set(),cur:null,t:0};
+ups.top['papas|asado']=11;
+function offerUpsell(id){const pid=PAIR[id];if(!settings.upsell||!pid||order[pid]||ups.asked.has(id))return false;
+  ups.asked.add(id);ups.cur=[pid,id];ups.shown++;const pi=BY[pid];
+  document.getElementById('upsImg').innerHTML=pi.img?'<img src="'+pi.img+'" alt="">':'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v5a2 2 0 0 0 2 2v9M5 4v5M21 4c-1.5 0-2.5 2-2.5 5s1 3 2.5 3v8"/></svg>';
+  document.getElementById('upsName').textContent=pi.plain;document.getElementById('upsWhy').textContent='Va perfecto con '+BY[id].plain;
+  document.getElementById('upsAdd').textContent='+ '+fmt(pi.price);
+  upsEl.classList.remove('show');void upsEl.offsetWidth;upsEl.classList.add('show');clearTimeout(ups.t);ups.t=setTimeout(hideUps,8000);renderUps();return true}
+function hideUps(){clearTimeout(ups.t);upsEl.classList.remove('show');ups.cur=null}
+document.getElementById('upsNo').addEventListener('click',hideUps);
+document.getElementById('upsAdd').addEventListener('click',()=>{if(!ups.cur)return;const [pid,id]=ups.cur;hideUps();
+  order[pid]=(order[pid]||0)+1;sess[pid].adds++;logEv(pid,'add');ups.acc++;ups.amt+=BY[pid].price;const k=pid+'|'+id;ups.top[k]=(ups.top[k]||0)+1;
+  updateOrder();toast(BY[pid].plain+' agregado a tu pedido');bump();renderUps(true)});
+function renderUps(flash){const a=document.getElementById('upAmt');a.textContent='+'+fmt(ups.amt);
+  if(flash){a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1200)}
+  const best=Object.entries(ups.top).sort((x,y)=>y[1]-x[1])[0];const [bp,bi]=best[0].split('|');
+  document.getElementById('upStats').innerHTML='<div><small>Sugerencias mostradas</small><b>'+ups.shown+'</b><em>hoy, en la carta</em></div><div><small>Las aceptaron</small><b>'+ups.acc+'</b><em>'+Math.round(ups.acc/ups.shown*100)+'% de las veces</em></div><div><small>La que más funciona</small><b style="font-size:15px">'+BY[bp].plain+'</b><em>con '+BY[bi].plain+'</em></div>'}
+renderUps();
+/* ---------- carta en portugués ---------- */
+const PT={
+'Plaza de comidas':'Praça de alimentação','· Plaza de comidas':'· Praça de alimentação','Mirá la carta,':'Veja o cardápio,','pedí desde tu mesa':'peça da sua mesa',
+'Abierto':'Aberto','Cerrado':'Fechado','Hoy':'Hoje','Demora':'Espera','Envío':'Entrega','Gratis':'Grátis','Pedir a domicilio':'Pedir delivery','Horarios y ubicación':'Horários e localização','Acceso del local':'Acesso do restaurante',
+'carta digital':'cardápio digital','Parrilla':'Churrasco','Minutas':'Pratos rápidos','Guarniciones':'Acompanhamentos','Postres':'Sobremesas','Bebidas':'Bebidas',
+'Cambiar por un video':'Trocar por um vídeo','Subir video o foto del plato':'Enviar vídeo ou foto do prato','Cambiar video o foto':'Trocar vídeo ou foto','Subir foto del frente del local':'Enviar foto da fachada','Cambiar foto del local':'Trocar foto da fachada',
+'Más pedido':'Mais pedido','Para compartir':'Para dividir','Clásico uruguayo':'Clássico uruguaio','Favorito de la casa':'Favorito da casa',
+'Asado':'Costela','de tira':'na brasa','Entraña':'Fraldinha','a la brasa':'na brasa','para dos':'para dois','Chorizo':'Linguiça','y morcilla':'e morcela','de cerdo':'de porco','al plato':'no prato','Flan':'Pudim','casero':'caseiro','Panqueques':'Panquecas','con dulce':'com doce de leite','de la casa':'da casa','con menta':'com hortelã','Papas':'Batata','fritas':'frita','Ensalada':'Salada','mixta':'mista','espresso':'expresso',
+'El clásico de la casa, dorado lento sobre brasa de leña.':'O clássico da casa, dourado devagar na brasa de lenha.',
+'Tierna y jugosa, con sal gruesa y chimichurri de la casa.':'Macia e suculenta, com sal grosso e chimichurri da casa.',
+'Asado, vacío, chorizo, morcilla, chinchulines y riñón.':'Costela, vazio, linguiça, morcela, chinchulines e rim.',
+'Para arrancar mientras sale la parrilla.':'Para começar enquanto sai o churrasco.',
+'Rellena de jamón, queso, morrón y aceitunas.':'Recheada com presunto, queijo, pimentão e azeitonas.',
+'Con jamón, muzzarella gratinada y papas fritas caseras.':'Com presunto, muçarela gratinada e batata frita caseira.',
+'Lomo, jamón, muzzarella, huevo, panceta, ensalada rusa y fritas.':'Filé, presunto, muçarela, ovo, bacon, salada russa e fritas.',
+'Caseras y crocantes, con sal gruesa.':'Caseiras e crocantes, com sal grosso.','Lechuga, tomate y cebolla, recién cortados.':'Alface, tomate e cebola, cortados na hora.',
+'Con dulce de leche y crema, como lo hacía la abuela.':'Com doce de leite e creme, como a vovó fazia.','Dulce de leche caliente, opcional con helado.':'Doce de leite quente, opcional com sorvete.',
+'Queso colonia y dulce de membrillo.':'Queijo colonia e doce de marmelo.','Copa de la uva insignia uruguaya, ideal con la parrilla.':'Taça da uva símbolo do Uruguai, ideal com o churrasco.',
+'Exprimida en el momento, con jengibre.':'Espremida na hora, com gengibre.','Para cerrar bien la comida.':'Para fechar a refeição com chave de ouro.',
+'Agregar':'Adicionar','En tu pedido':'No seu pedido','Deslizá para ver más platos':'Deslize para ver mais pratos','Tu pedido':'Seu pedido','Ver pedido':'Ver pedido','Seguir':'Acompanhar',
+'Todavía no hay comentarios. ¡Sé el primero!':'Ainda não há comentários. Seja o primeiro!','¿Qué te pareció?':'O que você achou?','Gracias. Tu comentario aparece cuando el local lo apruebe.':'Obrigado! Seu comentário aparece quando o restaurante aprovar.',
+'Tus pedidos':'Seus pedidos','Cerrar':'Fechar','Aclaraciones para la cocina: punto de la carne, sin sal…':'Observações para a cozinha: ponto da carne, sem sal…','Ya enviados':'Já enviados','Tu pedido está vacío.':'Seu pedido está vazio.',
+'Enviar pedido a la cocina':'Enviar pedido para a cozinha','Va directo a la cocina. Te avisamos acá cuando esté listo para retirar.':'Vai direto para a cozinha. Avisamos aqui quando estiver pronto para retirar.',
+'Llamar al mozo para pedir':'Chamar o garçom para pedir','El mozo viene a la mesa, revisa lo que elegiste y lo manda a la cocina.':'O garçom vem até a mesa, confere o que você escolheu e manda para a cozinha.',
+'Recibido':'Recebido','En preparación':'Em preparo','Listo para retirar':'Pronto para retirar','Retirado':'Retirado','En camino':'A caminho','Entregado':'Entregue','Esperando al mozo':'Esperando o garçom',
+'Enviado · esperando que el local lo acepte':'Enviado · esperando o restaurante aceitar','Lo están preparando · te avisamos acá cuando esté listo':'Estão preparando · avisamos aqui quando estiver pronto','¡Está listo! Pasá a retirarlo por el mostrador':'Está pronto! Retire no balcão',
+'Pedido a domicilio':'Pedido para entrega','¿Tenés un cupón?':'Tem um cupom?','Aplicar':'Aplicar','quitar':'remover','¿Dónde lo llevamos?':'Onde entregamos?','Tu nombre':'Seu nome','Dirección (calle y número)':'Endereço (rua e número)','Referencia: entre calles, color de la casa…':'Referência: entre ruas, cor da casa…',
+'¿Cómo pagás?':'Como você paga?','Tarjeta o QR · pagás ahora':'Cartão ou QR · paga agora','Efectivo':'Dinheiro','Pagás al recibir':'Paga ao receber','Transferencia':'Transferência','Te mandamos los datos por WhatsApp':'Mandamos os dados pelo WhatsApp',
+'Completá tu nombre y la dirección para el envío.':'Preencha seu nome e o endereço para a entrega.','Pedidos en curso':'Pedidos em andamento','El delivery está pausado en este momento.':'O delivery está pausado no momento.','Procesando el pago…':'Processando o pagamento…','(simulado para la demo)':'(simulado para a demo)',
+'Esperando que el local acepte tu pedido':'Esperando o restaurante aceitar seu pedido','Entregado. ¡Buen provecho!':'Entregue. Bom apetite!','Tu casa':'Sua casa',
+'El local aceptó tu pedido: ya lo están preparando':'O restaurante aceitou seu pedido: já estão preparando','¡Tu pedido salió! Seguilo en el mapa':'Seu pedido saiu! Acompanhe no mapa','Pedido entregado. ¡Buen provecho!':'Pedido entregue. Bom apetite!','Pedido retirado. ¡Buen provecho!':'Pedido retirado. Bom apetite!',
+'¡Llegó tu pedido! Buen provecho':'Seu pedido chegou! Bom apetite','Pedido enviado: ya llegó a la cocina':'Pedido enviado: já chegou na cozinha',
+'El local canceló el pedido. Acercate al mostrador si fue un error.':'O restaurante cancelou o pedido. Vá ao balcão se foi um engano.','El local no pudo tomar tu pedido. Si pagaste, se te devuelve.':'O restaurante não conseguiu aceitar seu pedido. Se você pagou, será devolvido.',
+'Tu número de pedido':'Seu número de pedido','¡Tu pedido está listo!':'Seu pedido está pronto!','Pasá a retirarlo por el mostrador y mostrá este número.':'Retire no balcão e mostre este número.','Ya lo retiré':'Já retirei','Seguir mirando la carta':'Continuar vendo o cardápio','ahora':'agora',
+'Apuntá la cámara al QR de la mesa':'Aponte a câmera para o QR da mesa','Sin descargar ninguna app':'Sem baixar nenhum app','¡QR encontrado!':'QR encontrado!','Carta digital · Mesa 7':'Cardápio digital · Mesa 7','Escaneá, mirá la carta y pedí':'Escaneie, veja o cardápio e peça',
+'Horarios':'Horários','Abierto ahora':'Aberto agora','Cerrado ahora':'Fechado agora','Lunes':'Segunda','Martes':'Terça','Miércoles':'Quarta','Jueves':'Quinta','Viernes':'Sexta','Almuerzos':'Almoços','Meriendas':'Lanches','Cenas':'Jantares','20:00 – cierre':'20:00 – fechamento',
+'¿Le sumás algo?':'Quer adicionar algo?','No, gracias':'Não, obrigado',
+'Carta':'Cardápio','Nosotros':'Sobre nós','Escaneá el QR de tu mesa, elegí con fotos y mandá el pedido directo a la cocina. Te avisamos en el celular cuando está listo. También hacemos delivery.':'Escaneie o QR da sua mesa, escolha pelas fotos e mande o pedido direto para a cozinha. Avisamos no celular quando estiver pronto. Também fazemos delivery.',
+'TU LOCAL · TU LOGO ACÁ · CARTA DIGITAL · PEDÍ DESDE LA MESA ·':'TU LOCAL · SEU LOGO AQUI · CARDÁPIO DIGITAL · PEÇA DA MESA ·','Tu slogan acá':'Seu slogan aqui','TU SLOGAN':'SEU SLOGAN',
+'La':'O','carta':'cardápio','nosotros':'nós','y ubicación':'e localização','Acá va la historia de tu local: qué cocinan, desde cuándo y qué los hace distintos. Un texto corto y cálido, para que el cliente sienta que ya los conoce antes de sentarse a la mesa.':'Aqui vai a história do seu restaurante: o que cozinham, desde quando e o que os torna diferentes. Um texto curto e caloroso, para o cliente sentir que já os conhece antes de sentar à mesa.',
+'Pedí desde la mesa':'Peça da mesa','Delivery a tu casa':'Delivery na sua casa','Listo':'Pronto','Te avisamos al celular':'Avisamos no celular','· Demo de propuesta':'· Demo de proposta','Dejá tu comentario':'Deixe seu comentário','Delivery pausado':'Delivery pausado',
+'Llamar al mozo':'Chamar o garçom','Tengo una consulta':'Tenho uma dúvida','Sobre un plato, ingredientes o alergias':'Sobre um prato, ingredientes ou alergias','Traer la cuenta':'Trazer a conta','Efectivo, débito o crédito':'Dinheiro, débito ou crédito','Necesito algo más':'Preciso de algo mais','Cubiertos, servilletas, hielo, pan…':'Talheres, guardanapos, gelo, pão…','Listo, avisamos al mozo':'Pronto, avisamos o garçom','El mozo va en camino a tu mesa':'O garçom está indo até a sua mesa'
+};
+const PTSUB=[['Plaza de comidas','Praça de alimentação'],['Asado de tira','Costela na brasa'],['Parrillada para dos','Parrillada para dois'],['Chorizo y morcilla','Linguiça e morcela'],['Pamplona de cerdo','Pamplona de porco'],['Chivito al plato','Chivito no prato'],['Flan casero','Pudim caseiro'],['Panqueques con dulce','Panquecas com doce de leite'],['Tannat de la casa','Tannat da casa'],['Limonada con menta','Limonada com hortelã'],['Papas fritas','Batata frita'],['Ensalada mixta','Salada mista'],['Café espresso','Café expresso'],['Entraña','Fraldinha'],
+ ['Pagado con Mercado Pago','Pago com Mercado Pago'],['Pago por transferencia','Pagamento por transferência'],['en efectivo al recibir','em dinheiro ao receber'],['Pagás','Você paga'],['de descuento','de desconto'],['Cupón','Cupom'],['El mozo ya fue avisado','O garçom já foi avisado'],['enseguida viene a la','já vem até a']];
+const T=x=>trText(x);
+const PTRX=[
+ [/^(\d+) platos? · (.+)$/,(m,n,t)=>n+(n==='1'?' prato':' pratos')+' · '+t],
+ [/^Pedido #(\d+) · (.+)$/,(m,n,t)=>'Pedido #'+n+' · '+T(t)],
+ [/^Abierto · cierra (.+)$/,'Aberto · fecha às $1'],[/^· cierra (.+)$/,'· fecha às $1'],[/^cierra (.+)$/,'fecha às $1'],
+ [/^Cerrado · abre hoy (.+)$/,'Fechado · abre hoje às $1'],[/^Cerrado · abre mañana (.+)$/,'Fechado · abre amanhã às $1'],[/^· abre hoy (.+)$/,'· abre hoje às $1'],[/^· abre mañana (.+)$/,'· abre amanhã às $1'],[/^abre hoy (.+)$/,'abre hoje às $1'],[/^abre mañana (.+)$/,'abre amanhã às $1'],
+ [/^(.+) · hoy$/,(m,d)=>T(d)+' · hoje'],[/^· gratis desde (.+)$/,'· grátis a partir de $1'],[/^gratis$/,'grátis'],
+ [/^Te faltan (.+) para el envío gratis$/,'Faltam $1 para a entrega grátis'],[/^Pagar (.+) con Mercado Pago$/,'Pagar $1 com Mercado Pago'],[/^Confirmar pedido · (.+)$/,'Confirmar pedido · $1'],
+ [/^Lo están preparando · llega en unos (\d+) min$/,'Estão preparando · chega em uns $1 min'],[/^El repartidor va en camino · llega en (\d+) min$/,'O entregador está a caminho · chega em $1 min'],
+ [/^¡Tu pedido #(\d+) está listo! Pasá a retirarlo$/,'Seu pedido #$1 está pronto! Pode retirar'],[/^Pago aprobado · pedido #(\d+) recibido$/,'Pagamento aprovado · pedido #$1 recebido'],[/^Pedido #(\d+) recibido$/,'Pedido #$1 recebido'],
+ [/^(.+) agregado a tu pedido$/,'$1 adicionado ao seu pedido'],[/^Va perfecto con (.+)$/,'Combina perfeito com $1'],[/^(\d+) comentarios?$/,(m,n)=>n+(n==='1'?' comentário':' comentários')],
+ [/^Tu pedido · (.+)$/,'Seu pedido · $1'],[/^Cupón (.+)$/,'Cupom $1']];
+let lang='es';
+function sub(x){for(const [a,b] of PTSUB)x=x.split(a).join(b);return x}
+function trText(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);const c=m[2];if(!c)return s;let r=PT[c];
+  if(r===undefined)for(const [re,rep] of PTRX){if(re.test(c)){r=c.replace(re,rep);break}}
+  r=sub(r===undefined?c:r);return r===c?s:m[1]+r+m[3]}
+function trNode(n){
+  if(n.nodeType===3){if(lang==='pt'){if(n._pt===n.nodeValue)return;const o=n.nodeValue,t=trText(o);if(t!==o){n._es=o;n._pt=t;n.nodeValue=t}}
+    else if(n._es!==undefined){if(n.nodeValue===n._pt)n.nodeValue=n._es;n._es=undefined;n._pt=undefined}return}
+  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA'||n.classList.contains('bn'))return;
+  if(n.hasAttribute('placeholder')){if(lang==='pt'){const o=n.getAttribute('placeholder');if(n._pp!==o){const t=trText(o);if(t!==o){n._pe=o;n._pp=t;n.setAttribute('placeholder',t)}}}else if(n._pe!==undefined){n.setAttribute('placeholder',n._pe);n._pe=n._pp=undefined}}
+  n.childNodes.forEach(trNode)}
+const LROOTS=[document.getElementById('screen'),document.getElementById('site')];
+const lmo=new MutationObserver(ms=>{if(lang!=='pt')return;ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)})});
+LROOTS.forEach(r=>lmo.observe(r,{childList:true,subtree:true,characterData:true}));
+function setLang(l){lang=l;try{localStorage.setItem('tl-lang',l)}catch(e){}document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));LROOTS.forEach(trNode);
+  document.querySelectorAll('.site .lang,.screen .lang').forEach(x=>x.setAttribute('aria-label',l==='pt'?'Idioma':'Idioma'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.stopPropagation();setLang(b.dataset.lang)}},true);
 /* ---------- marca: nombre y logo ---------- */
 document.getElementById('b-name').addEventListener('input',e=>{BRAND=e.target.value.trim()||'Tu Local';
   document.querySelectorAll('.bn').forEach(x=>x.textContent=BRAND);document.title=BRAND+' · Web, delivery y carta en la mesa';
@@ -1336,6 +1473,7 @@ const dOn=document.getElementById('d-on'),dFee=document.getElementById('d-fee'),
 function applyD(){dset.on=dOn.checked;dset.fee=Math.max(0,+dFee.value||0);dset.free=Math.max(0,+dFree.value||0);dset.eta=Math.max(10,+dEta.value||40);renderHero();if(sheetMode==='order'&&wrap.classList.contains('open')&&mode==='delivery'&&Object.keys(order).length)renderCheckout()}
 [dOn,dFee,dFree,dEta].forEach(x=>x.addEventListener('input',applyD));dOn.addEventListener('change',applyD);
 renderSite();document.querySelectorAll('.scat').forEach(x=>catObs.observe(x));sizeAll();applySettings();renderMod();renderLive();renderRecep();renderHero();updateBottom();renderCoupons();setView(fromHash());setInterval(renderHero,30000);
+{let l=null;try{l=localStorage.getItem('tl-lang')}catch(e){}if(!l)l=/^pt/i.test(navigator.language||'')?'pt':'es';if(l==='pt')setLang('pt')}
 requestAnimationFrame(loop);
 setInterval(renderLive,1000);
 </script>
