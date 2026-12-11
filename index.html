@@ -528,7 +528,6 @@ body.v-panel .tb-act{display:flex}body.v-panel .demo-tag{display:none}
 /* demo neutra: sin mozo + logo */
 .no-waiter .bell{display:none}
 body.no-waiter .callbox{display:none}
-body.no-waiter .recep{grid-template-columns:1fr}
 .mh-logo .bn{text-transform:uppercase}
 .logo.has-logo{padding:0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .logo.has-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
@@ -658,6 +657,32 @@ body.v-demo .tryqr small{font-size:12px}
 .snav .lang{background:#fff;border-color:var(--line)}
 .snav .lang button{color:var(--muted);padding:6px 10px}
 .snav .lang button.on{background:var(--green);color:var(--cream)}
+/* ---- localizador ---- */
+.tent.pager{background:linear-gradient(160deg,#2e2e2e,#121212);border-radius:30px;padding:14px 12px 12px;color:var(--ink);box-shadow:0 30px 50px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.6)}
+.pg-leds{display:flex;justify-content:center;gap:9px;margin-bottom:11px}
+.pg-leds i{width:8px;height:8px;border-radius:50%;background:#e8742a;box-shadow:0 0 9px #e8742a;animation:led 1s ease-in-out infinite alternate}
+.pg-leds i:nth-child(2){animation-delay:.25s}.pg-leds i:nth-child(3){animation-delay:.5s}.pg-leds i:nth-child(4){animation-delay:.75s}
+@keyframes led{from{opacity:.25}to{opacity:1}}
+.pg-stk{background:#f6efe2;border-radius:16px;padding:11px 11px 10px}
+.tent.pager p{font-size:17px;margin-top:9px}
+.ord .buzz{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff1e6;color:#9a4511;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+.rs-loc{margin-top:12px;font-size:12.5px;color:#8fe39d;font-weight:600}
+.rate-sub{text-align:center;opacity:.65;font-size:13.5px;margin-top:4px}
+.rate-stars{display:flex;justify-content:center;gap:4px;margin:16px 0 18px}
+.rate-stars button{font-size:42px;line-height:1;color:rgba(255,255,255,.2);transition:transform .15s,color .15s}
+.rate-stars button.on{color:#f5b942}.rate-stars button:active{transform:scale(1.2)}
+.rate-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rate-tags button{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:500}
+.rate-tags button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+body:not(.no-waiter) .expbox{display:none}
+body.no-waiter .callbox{display:none}
+.exp-avg{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.exp-avg b{font-family:Anton;font-weight:400;font-size:46px;line-height:1;color:var(--green)}
+.st5{color:#f5b942;letter-spacing:1px;font-size:15px;white-space:nowrap}.st5 i{font-style:normal;color:#ddd5c4}
+.exp-avg small{color:var(--muted);font-size:12.5px}
+.exr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.exr .tx{font-size:13px}.exr .tx small{display:block;color:var(--muted);font-size:11.5px}
+.exr.new{background:#fff6ec;margin:0 -10px;padding:9px 10px;border-radius:10px;border-top-color:transparent}
 </style>
 </head>
 <body>
@@ -683,7 +708,7 @@ body.v-demo .tryqr small{font-size:12px}
     <div class="sh-l">
       <p class="eyebrow2"><span class="bn">Tu Local</span> · Plaza de comidas</p>
       <h1>Mirá la carta, <em>pedí desde tu mesa</em></h1>
-      <p class="lead">Escaneá el QR de tu mesa, elegí con fotos y mandá el pedido directo a la cocina. Te avisamos en el celular cuando está listo. También hacemos delivery.</p>
+      <p class="lead">Escaneá el QR de tu localizador, elegí con fotos y pedí sin hacer fila. Cuando está listo te avisamos en el celular y suena tu localizador. También hacemos delivery.</p>
       <div class="schips"><span id="sOpen"></span><span id="sEta"></span><span id="sFee"></span></div>
       <div class="sbtns"><button class="btn1" data-sc="carta">Pedir a domicilio</button><button class="btn2" data-sc="horarios">Horarios y ubicación</button></div>
     </div>
@@ -708,7 +733,7 @@ body.v-demo .tryqr small{font-size:12px}
 
 <div class="vsw" id="vsw"><div class="vsw-m"><p>Ver la demo como</p>
   <a href="#web" data-v="web">Página web<small>Se adapta sola a compu o celular</small></a>
-  <a href="#mesa" data-v="mesa">En la mesa (QR)<small>Pedí sin moverte de la mesa</small></a>
+  <a href="#mesa" data-v="mesa">En el local (localizador)<small>Escaneá y pedí sin hacer fila</small></a>
   <a href="#panel" data-v="panel">Panel del dueño<small>Recepción, repartos y métricas</small></a>
   <a href="#demo" data-v="demo">Presentación<small>Celular y panel lado a lado</small></a>
 </div><button class="vsw-t" id="vswT">Demo</button></div>
@@ -722,7 +747,7 @@ body.v-demo .tryqr small{font-size:12px}
 </div></div>
 <main class="stage">
   <div class="phone-col">
-    <div class="modes" id="modes"><button data-mode="delivery" class="on"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span><b>Desde casa</b><small>Delivery por la web</small></span></button><button data-mode="mesa"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M20 18v3"/></svg></span><span><b>En la mesa</b><small>Escaneá el QR</small></span></button></div>
+    <div class="modes" id="modes"><button data-mode="delivery" class="on"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span><b>Desde casa</b><small>Delivery por la web</small></span></button><button data-mode="mesa"><span class="mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M20 18v3"/></svg></span><span><b>En el local</b><small>Con el localizador</small></span></button></div>
     <div class="phone">
       <div class="screen m-delivery" id="screen">
         <div class="feed" id="feed"></div>
@@ -737,25 +762,26 @@ body.v-demo .tryqr small{font-size:12px}
         <div class="toast" id="toast"></div>
         <div class="ups" id="ups"><div class="ups-img" id="upsImg"></div><div class="ups-tx"><small>¿Le sumás algo?</small><b id="upsName"></b><span id="upsWhy"></span></div><div class="ups-bt"><button class="ups-add" id="upsAdd"></button><button class="ups-no" id="upsNo">No, gracias</button></div><i class="ups-bar"></i></div>
         <div class="push" id="push"><span class="seal logo">TU<br>LOGO</span><div><p><b class="bn">Tu Local</b><span>ahora</span></p><strong id="pushT"></strong></div></div>
-        <div class="ready-scr" id="readyScr"><div class="rs-ring"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rs-k">Tu número de pedido</p><b class="rs-no" id="rsNo">#13</b><h3>¡Tu pedido está listo!</h3><p class="t">Pasá a retirarlo por el mostrador y mostrá este número.</p><button class="cta" id="rsOk">Ya lo retiré</button><button class="rs-x" id="rsX">Seguir mirando la carta</button></div>
-        <div class="scan" id="scan"><div class="scan-cam"></div><p class="scan-tx" id="scanTx">Apuntá la cámara al QR de la mesa<small>Sin descargar ninguna app</small></p>
-          <div class="tent"><div class="tent-top"><span class="seal logo">TU<br>LOGO</span><b class="bn">Tu Local</b></div><div class="tent-qr"><svg class="qrsvg" aria-label="Código QR de la mesa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#141412" d="M0 0.5h7m2 0h4m1 0h1m3 0h1m1 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m1 0h2m3 0h2m2 0h1m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h4m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m4 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m6 0h2m2 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h1m3 0h1m3 0h2M0 8.5h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h5m2 0h3M1 9.5h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m4 0h4M0 10.5h1m2 0h5m1 0h2m1 0h1m2 0h1m2 0h1m5 0h3m1 0h1m1 0h2M0 11.5h2m1 0h3m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m4 0h4M6 12.5h3m3 0h9m2 0h5m4 0h1M0 13.5h2m2 0h1m2 0h1m6 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h4M1 14.5h1m4 0h1m1 0h2m3 0h2m2 0h1m1 0h1m2 0h1m2 0h2m2 0h3M0 15.5h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h3m1 0h1M2 16.5h1m1 0h3m1 0h2m2 0h1m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1M0 17.5h2m1 0h3m2 0h1m1 0h2m3 0h9m2 0h1m2 0h4M4 18.5h6m3 0h3m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1M0 19.5h4m1 0h1m1 0h1m4 0h1m1 0h1m1 0h5m1 0h2m1 0h1m2 0h5M0 20.5h2m3 0h4m1 0h3m2 0h2m5 0h1m1 0h2m1 0h3m1 0h2M0 21.5h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h3m1 0h4m3 0h3M0 22.5h1m1 0h1m2 0h7m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2M0 23.5h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m7 0h1m3 0h1m2 0h2m1 0h1M0 24.5h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h2m1 0h8m1 0h2M8 25.5h4m3 0h2m2 0h2m3 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h2m2 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m3 0h2m4 0h1m6 0h2m3 0h4M0 28.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h7m1 0h3m1 0h2M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2M0 31.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4M0 32.5h7m1 0h4m2 0h1m2 0h1m4 0h3m2 0h1m3 0h1"/></svg><i class="laser"></i></div><p>MESA 7</p><small>Escaneá, mirá la carta y pedí</small></div>
+        <div class="ready-scr" id="readyScr"><div class="rs-ring"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rs-k">Tu número de pedido</p><b class="rs-no" id="rsNo">#13</b><h3>¡Tu pedido está listo!</h3><p class="t" id="rsTxt">Pasá a retirarlo por el mostrador y mostrá este número.</p><p class="rs-loc" id="rsLoc"></p><button class="cta" id="rsOk">Ya lo retiré</button><button class="rs-x" id="rsX">Seguir mirando la carta</button></div>
+        <div class="scan" id="scan"><div class="scan-cam"></div><p class="scan-tx" id="scanTx">Apuntá la cámara al QR del localizador<small>Sin descargar ninguna app</small></p>
+          <div class="tent pager"><div class="pg-leds"><i></i><i></i><i></i><i></i></div><div class="pg-stk"><div class="tent-top"><span class="seal logo">TU<br>LOGO</span><b class="bn">Tu Local</b></div><div class="tent-qr"><svg class="qrsvg" aria-label="Código QR de la mesa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#141412" d="M0 0.5h7m2 0h4m1 0h1m3 0h1m1 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m1 0h2m3 0h2m2 0h1m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h4m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m4 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m6 0h2m2 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h1m3 0h1m3 0h2M0 8.5h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h5m2 0h3M1 9.5h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m4 0h4M0 10.5h1m2 0h5m1 0h2m1 0h1m2 0h1m2 0h1m5 0h3m1 0h1m1 0h2M0 11.5h2m1 0h3m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m4 0h4M6 12.5h3m3 0h9m2 0h5m4 0h1M0 13.5h2m2 0h1m2 0h1m6 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h4M1 14.5h1m4 0h1m1 0h2m3 0h2m2 0h1m1 0h1m2 0h1m2 0h2m2 0h3M0 15.5h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h3m1 0h1M2 16.5h1m1 0h3m1 0h2m2 0h1m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1M0 17.5h2m1 0h3m2 0h1m1 0h2m3 0h9m2 0h1m2 0h4M4 18.5h6m3 0h3m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1M0 19.5h4m1 0h1m1 0h1m4 0h1m1 0h1m1 0h5m1 0h2m1 0h1m2 0h5M0 20.5h2m3 0h4m1 0h3m2 0h2m5 0h1m1 0h2m1 0h3m1 0h2M0 21.5h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h3m1 0h4m3 0h3M0 22.5h1m1 0h1m2 0h7m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2M0 23.5h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m7 0h1m3 0h1m2 0h2m1 0h1M0 24.5h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h2m1 0h8m1 0h2M8 25.5h4m3 0h2m2 0h2m3 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h2m2 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m3 0h2m4 0h1m6 0h2m3 0h4M0 28.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h7m1 0h3m1 0h2M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2M0 31.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4M0 32.5h7m1 0h4m2 0h1m2 0h1m4 0h3m2 0h1m3 0h1"/></svg><i class="laser"></i></div><p>LOCALIZADOR 14</p><small>Escaneá y pedí más sin hacer fila</small></div></div>
           <div class="scan-frame"></div>
-          <div class="scan-pop" id="scanPop"><span class="seal logo">TU<br>LOGO</span><div><b class="bn">Tu Local</b><small>Carta digital · Mesa 7</small></div><button>Abrir</button></div></div>
+          <div class="scan-pop" id="scanPop"><span class="seal logo">TU<br>LOGO</span><div><b class="bn">Tu Local</b><small>Carta digital · Localizador 14</small></div><button>Abrir</button></div></div>
         <div class="sheet-wrap" id="sheetWrap"><div class="sheet"><div class="grab"></div><div id="sheetIn"></div></div></div>
       </div>
     </div>
     <p class="hint" id="hint">Deslizá la carta y mirá cómo se llena el panel →</p>
-    <div class="tryqr"><div class="q"><svg class="qrsvg" aria-label="Código QR de la mesa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#141412" d="M0 0.5h7m2 0h4m1 0h1m3 0h1m1 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m1 0h2m3 0h2m2 0h1m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h4m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m4 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m6 0h2m2 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h1m3 0h1m3 0h2M0 8.5h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h5m2 0h3M1 9.5h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m4 0h4M0 10.5h1m2 0h5m1 0h2m1 0h1m2 0h1m2 0h1m5 0h3m1 0h1m1 0h2M0 11.5h2m1 0h3m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m4 0h4M6 12.5h3m3 0h9m2 0h5m4 0h1M0 13.5h2m2 0h1m2 0h1m6 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h4M1 14.5h1m4 0h1m1 0h2m3 0h2m2 0h1m1 0h1m2 0h1m2 0h2m2 0h3M0 15.5h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h3m1 0h1M2 16.5h1m1 0h3m1 0h2m2 0h1m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1M0 17.5h2m1 0h3m2 0h1m1 0h2m3 0h9m2 0h1m2 0h4M4 18.5h6m3 0h3m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1M0 19.5h4m1 0h1m1 0h1m4 0h1m1 0h1m1 0h5m1 0h2m1 0h1m2 0h5M0 20.5h2m3 0h4m1 0h3m2 0h2m5 0h1m1 0h2m1 0h3m1 0h2M0 21.5h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h3m1 0h4m3 0h3M0 22.5h1m1 0h1m2 0h7m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2M0 23.5h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m7 0h1m3 0h1m2 0h2m1 0h1M0 24.5h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h2m1 0h8m1 0h2M8 25.5h4m3 0h2m2 0h2m3 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h2m2 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m3 0h2m4 0h1m6 0h2m3 0h4M0 28.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h7m1 0h3m1 0h2M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2M0 31.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4M0 32.5h7m1 0h4m2 0h1m2 0h1m4 0h3m2 0h1m3 0h1"/></svg></div><div><span class="k">Probalo de verdad</span><b>Escaneá con tu celular</b><small>Se abre la carta de la Mesa 7 y podés hacer un pedido.</small></div></div>
+    <div class="tryqr"><div class="q"><svg class="qrsvg" aria-label="Código QR de la mesa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#141412" d="M0 0.5h7m2 0h4m1 0h1m3 0h1m1 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m1 0h2m3 0h2m2 0h1m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h4m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m4 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m6 0h2m2 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h1m3 0h1m3 0h2M0 8.5h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h5m2 0h3M1 9.5h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m4 0h4M0 10.5h1m2 0h5m1 0h2m1 0h1m2 0h1m2 0h1m5 0h3m1 0h1m1 0h2M0 11.5h2m1 0h3m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m4 0h4M6 12.5h3m3 0h9m2 0h5m4 0h1M0 13.5h2m2 0h1m2 0h1m6 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h4M1 14.5h1m4 0h1m1 0h2m3 0h2m2 0h1m1 0h1m2 0h1m2 0h2m2 0h3M0 15.5h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h3m1 0h1M2 16.5h1m1 0h3m1 0h2m2 0h1m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1M0 17.5h2m1 0h3m2 0h1m1 0h2m3 0h9m2 0h1m2 0h4M4 18.5h6m3 0h3m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1M0 19.5h4m1 0h1m1 0h1m4 0h1m1 0h1m1 0h5m1 0h2m1 0h1m2 0h5M0 20.5h2m3 0h4m1 0h3m2 0h2m5 0h1m1 0h2m1 0h3m1 0h2M0 21.5h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h3m1 0h4m3 0h3M0 22.5h1m1 0h1m2 0h7m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2M0 23.5h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m7 0h1m3 0h1m2 0h2m1 0h1M0 24.5h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h2m1 0h8m1 0h2M8 25.5h4m3 0h2m2 0h2m3 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h2m2 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m3 0h2m4 0h1m6 0h2m3 0h4M0 28.5h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h7m1 0h3m1 0h2M0 30.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2M0 31.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4M0 32.5h7m1 0h4m2 0h1m2 0h1m4 0h3m2 0h1m3 0h1"/></svg></div><div><span class="k">Probalo de verdad</span><b>Escaneá con tu celular</b><small>Se abre la carta del Localizador 14 y podés pedir de verdad.</small></div></div>
   </div>
 
   <section class="panel" id="panel">
     <div class="p-head">
       <div><div class="eyebrow">Panel del dueño</div><h2>Lo que pasa <em>en <span class="bn">Tu Local</span></em></h2></div>
-      <div class="live"><span class="dot"></span><span id="liveTxt">Mesa 7 abrió la carta</span></div>
+      <div class="live"><span class="dot"></span><span id="liveTxt">Localizador 14 abrió la carta</span></div>
     </div>
     <div class="grid2 recep">
-      <div class="box"><div class="bh"><h4>Recepción · pedidos</h4><span class="cnt" id="ordCnt"></span></div><p class="sub">Llegan solos desde las mesas (QR) y desde la web. Tocá el botón para avanzar el estado y el cliente lo ve en su celular.</p><div id="orders" class="olist"></div></div>
+      <div class="box"><div class="bh"><h4>Recepción · pedidos</h4><span class="cnt" id="ordCnt"></span></div><p class="sub">Llegan solos desde los celulares (localizador) y desde la web. Tocá el botón para avanzar el estado y el cliente lo ve en su celular.</p><div id="orders" class="olist"></div></div>
+      <div class="box expbox"><div class="bh"><h4>¿Cómo les fue?</h4><span class="cnt" id="expCnt"></span></div><p class="sub">Lo que contestan los clientes al retirar su pedido</p><div class="exp-avg"><b id="expAvg"></b><span class="st5" id="expStars"></span><small id="expN"></small></div><div id="expList"></div></div>
       <div class="box callbox"><div class="bh"><h4>Llamados al mozo</h4><span class="cnt" id="callCnt"></span></div><p class="sub">Cuando una mesa toca la campanita</p><div id="calls"></div></div>
     </div>
     <div style="margin-bottom:12px">
@@ -770,7 +796,7 @@ body.v-demo .tryqr small{font-size:12px}
     <div class="box dark upbox"><div class="l"><span class="k">Sugerencias automáticas · "¿Le sumás algo?"</span><b class="up-big" id="upAmt"></b><small>vendidos hoy gracias a las sugerencias, sin que nadie tenga que ofrecer nada</small></div><div class="up-r" id="upStats"></div></div>
     <div class="grid2">
       <div class="box"><h4>Cuánto tiempo miran cada plato</h4><p class="sub">Promedio de hoy, en segundos. En naranja, el que se está mirando ahora.</p><div id="bars"></div></div>
-      <div class="box dark"><h4 id="liveH">Mesa 7 · en vivo</h4><p class="sub">Lo que este cliente está mirando, ahora mismo</p><div id="session"></div></div>
+      <div class="box dark"><h4 id="liveH">Localizador 14 · en vivo</h4><p class="sub">Lo que este cliente está mirando, ahora mismo</p><div id="session"></div></div>
     </div>
     <div class="grid3">
       <div class="box"><h4>Lo que más llama la atención</h4><p class="sub">Más tiempo mirado y más "me gusta"</p><div id="attn"></div></div>
@@ -786,6 +812,7 @@ body.v-demo .tryqr small{font-size:12px}
         <label class="tg"><span><b>Comentarios de clientes</b><small>Pueden leer y dejar opiniones en cada plato</small></span><input type="checkbox" id="s-comments" checked><i></i></label>
         <label class="tg" id="tg-mod"><span><b>Aprobar antes de publicar</b><small>Ningún comentario aparece sin que lo apruebes</small></span><input type="checkbox" id="s-moderate" checked><i></i></label>
         <label class="tg"><span><b>Llamar al mozo</b><small>Si un día suman mozos: aparece la campanita en la mesa y el mozo toma el pedido</small></span><input type="checkbox" id="s-waiter"><i></i></label>
+        <label class="tg"><span><b>Pagar al retirar</b><small>Desde el celular también pueden elegir pagar en el mostrador</small></span><input type="checkbox" id="s-counter" checked><i></i></label>
         <label class="tg"><span><b>Sugerir acompañamientos</b><small>"¿Le sumás unas papas?" al agregar un plato</small></span><input type="checkbox" id="s-upsell" checked><i></i></label>
         <label class="tg"><span><b>Etiquetas destacadas</b><small>"Más pedido", "Favorito de la casa"…</small></span><input type="checkbox" id="s-badges" checked><i></i></label>
         <div class="mod" id="mod"></div>
@@ -806,6 +833,7 @@ const ICON={
   plus:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
   check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>',
   bell:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  phone:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
   moto:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h6l2-6h-4M15 6h3l2.5 8M5.5 17l3-6h5"/></svg>',
   up:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>'
 };
@@ -977,7 +1005,7 @@ document.getElementById('orderbar').addEventListener('click',openOrder);
 document.getElementById('bell').addEventListener('click',openWaiter);
 var sheetMode=null;
 var STEPS,NEXT;
-function setSteps(){STEPS=settings.waiter?['Esperando al mozo','En preparación','En camino','Entregado']:['Recibido','En preparación','Listo para retirar','Retirado'];NEXT=settings.waiter?['Confirmar y mandar a cocina','Salió a la mesa','Marcar entregado']:['Aceptar y preparar','Avisar: está listo','Marcar retirado']}
+function setSteps(){STEPS=settings.waiter?['Esperando al mozo','En preparación','En camino','Entregado']:['Recibido','En preparación','Listo para retirar','Retirado'];NEXT=settings.waiter?['Confirmar y mandar a cocina','Salió a la mesa','Marcar entregado']:['Aceptar y preparar','Está listo · avisar','Marcar retirado']}
 setSteps();
 var mode='delivery';
 const DSTEPS=['Recibido','En preparación','En camino','Entregado'];
@@ -998,9 +1026,9 @@ const feeFor=sub=>dset.free&&sub>=dset.free?0:dset.fee;
 let orderNo=13,draftNote='',freshOrder=null,freshCall=null,unseen=0;
 const sent=[
  {no:10,type:'delivery',name:'Carlos',phone:'099 456 789',addr:'Dirección de ejemplo 1234',ref:'Portón negro',pay:'mp',paid:true,items:[['asado',2],['chorizo',2],['flan',2]],note:'',status:2,prog:.2,dur:420,route:1,fee:0,at:Date.now()-26*60000},
- {no:11,mesa:'Mesa 3',items:[['parrillada',1],['tannat',2]],note:'',status:1,at:Date.now()-6*60000},
- {no:12,mesa:'Mesa 12',items:[['milanesa',2],['limonada',2]],note:'Una de las milanesas sin jamón',status:0,at:Date.now()-95000}];
-const calls=[{mesa:'Mesa 5',reason:'Traer la cuenta',at:Date.now()-40000,done:false}];
+ {no:11,mesa:'Localizador 3',paid:true,pay:'mp',items:[['parrillada',1],['tannat',2]],note:'',status:1,at:Date.now()-6*60000},
+ {no:12,mesa:'Localizador 9',paid:false,pay:'counter',items:[['milanesa',2],['limonada',2]],note:'Una de las milanesas sin jamón',status:0,at:Date.now()-95000}];
+const calls=[{mesa:'Localizador 5',reason:'Traer la cuenta',at:Date.now()-40000,done:false}];
 const OPTS=[['Tengo una consulta','Sobre un plato, ingredientes o alergias'],['Traer la cuenta','Efectivo, débito o crédito'],['Necesito algo más','Cubiertos, servilletas, hielo, pan…']];
 function updateBottom(){
   const ids=Object.keys(order);const n=ids.reduce((a,i)=>a+order[i],0),tot=ids.reduce((a,i)=>a+order[i]*BY[i].price,0);
@@ -1011,16 +1039,16 @@ function updateBottom(){
   if(typeof updateDesk==='function'&&document.getElementById('sCart'))updateDesk();
 }
 function openOrder(){sheetMode='order';renderOrder();wrap.classList.add('open')}
-const tracker=o=>o.status===0&&settings.waiter?`<div class="show"><div class="sh1"><span class="dot"></span>El mozo ya viene · Mesa 7</div><p class="sh2">Mostrale esta pantalla</p>${o.items.map(([id,q])=>`<div class="srow2"><span>${q}×</span>${BY[id].plain}<em>${fmt(BY[id].price*q)}</em></div>`).join('')}${o.note?`<div class="snote">“${esc(o.note)}”</div>`:''}<div class="stot"><span>Total</span><span>${fmt(o.items.reduce((a,[id,q])=>a+BY[id].price*q,0))}</span></div></div>`:`<div class="tcard"><div class="th"><b>Pedido #${o.no}</b><span>${o.items.map(([id,q])=>q+'× '+BY[id].plain).join(' · ')}</span></div><div class="trk">${STEPS.map((x,i)=>`<div class="stp ${i<=o.status?'on':''}"><i></i>${x}</div>`).join('')}</div>${settings.waiter?'':o.status===0?'<div class="eta">Enviado · esperando que el local lo acepte</div>':o.status===1?'<div class="eta">Lo están preparando · te avisamos acá cuando esté listo</div>':o.status===2?'<div class="ready">¡Está listo! Pasá a retirarlo por el mostrador</div>':''}</div>`;
+const tracker=o=>o.status===0&&settings.waiter?`<div class="show"><div class="sh1"><span class="dot"></span>El mozo ya viene · Localizador 14</div><p class="sh2">Mostrale esta pantalla</p>${o.items.map(([id,q])=>`<div class="srow2"><span>${q}×</span>${BY[id].plain}<em>${fmt(BY[id].price*q)}</em></div>`).join('')}${o.note?`<div class="snote">“${esc(o.note)}”</div>`:''}<div class="stot"><span>Total</span><span>${fmt(o.items.reduce((a,[id,q])=>a+BY[id].price*q,0))}</span></div></div>`:`<div class="tcard"><div class="th"><b>Pedido #${o.no}</b><span>${o.items.map(([id,q])=>q+'× '+BY[id].plain).join(' · ')}</span></div><div class="trk">${STEPS.map((x,i)=>`<div class="stp ${i<=o.status?'on':''}"><i></i>${x}</div>`).join('')}</div>${settings.waiter?'':o.status===0?'<div class="eta">Enviado · esperando que el local lo acepte</div>':o.status===1?'<div class="eta">Lo están preparando · te avisamos acá cuando esté listo</div>':o.status===2?'<div class="ready">¡Está listo! Pasá a retirarlo por el mostrador</div>':''}${settings.waiter?'':'<div class="dpay">'+(o.paid?'Pagado con Mercado Pago':o.status===3?'Pagado en el mostrador':'Pagás '+fmt(subOf(o))+' al retirar en el mostrador')+' · '+o.mesa+'</div>'}</div>`;
 function renderOrder(){
   if(mode==='delivery')return renderCheckout();
   const ids=Object.keys(order);const tot=ids.reduce((a,i)=>a+order[i]*BY[i].price,0);const mine=sent.filter(o=>o.mine&&!isD(o));
-  let h=`<div class="sh-head"><h3>${ids.length?'Tu pedido · Mesa 7':'Tus pedidos'}</h3><button data-close>Cerrar</button></div><div class="sh-body">`;
-  if(ids.length)h+=ids.map(id=>`<div class="orow"><div class="n">${BY[id].plain}<small>${fmt(BY[id].price)}</small></div><div class="qty"><button data-q="-1" data-id="${id}">−</button><span>${order[id]}</span><button data-q="1" data-id="${id}">+</button></div></div>`).join('')+`<textarea class="onote" id="onote" placeholder="Aclaraciones para la cocina: punto de la carne, sin sal…">${esc(draftNote)}</textarea>`;
+  let h=`<div class="sh-head"><h3>${ids.length?'Tu pedido · Localizador 14':'Tus pedidos'}</h3><button data-close>Cerrar</button></div><div class="sh-body">`;
+  if(ids.length)h+=ids.map(id=>`<div class="orow"><div class="n">${BY[id].plain}<small>${fmt(BY[id].price)}</small></div><div class="qty"><button data-q="-1" data-id="${id}">−</button><span>${order[id]}</span><button data-q="1" data-id="${id}">+</button></div></div>`).join('')+`<textarea class="onote" id="onote" placeholder="Aclaraciones para la cocina: punto de la carne, sin sal…">${esc(draftNote)}</textarea>`+(settings.waiter?'':payPick());
   if(mine.length)h+=(ids.length?'<h5 class="shsub">Ya enviados</h5>':'')+mine.slice().reverse().map(tracker).join('');
   if(!ids.length&&!mine.length)h+='<p class="empty">Tu pedido está vacío.</p>';
   h+='</div>';
-  if(ids.length)h+=`<div class="total"><span>Total</span><span>${fmt(tot)}</span></div>${settings.waiter?'<button class="cta" data-confirm>Llamar al mozo para pedir</button><p class="hint2">El mozo viene a la mesa, revisa lo que elegiste y lo manda a la cocina.</p>':'<button class="cta" data-confirm>Enviar pedido a la cocina</button><p class="hint2">Va directo a la cocina. Te avisamos acá cuando esté listo para retirar.</p>'}`;
+  if(ids.length)h+=`<div class="total"><span>Total</span><span>${fmt(tot)}</span></div>${settings.waiter?'<button class="cta" data-confirm>Llamar al mozo para pedir</button><p class="hint2">El mozo viene a la mesa, revisa lo que elegiste y lo manda a la cocina.</p>':(mpay==='mp'?'<button class="cta" data-confirm>Pagar '+fmt(tot)+' con Mercado Pago</button>':'<button class="cta" data-confirm>Enviar pedido · pagás al retirar</button>')+'<p class="hint2">Va directo a la cocina. Te avisamos en el celular y suena tu localizador.</p>'}`;
   sheetIn.innerHTML=h;
 }
 const rowsHTML=ids=>ids.map(id=>`<div class="orow"><div class="n">${BY[id].plain}<small>${fmt(BY[id].price)}</small></div><div class="qty"><button data-q="-1" data-id="${id}">−</button><span>${order[id]}</span><button data-q="1" data-id="${id}">+</button></div></div>`).join('');
@@ -1092,7 +1120,7 @@ function openWaiter(){sheetMode='waiter';renderWaiter();wrap.classList.add('open
 function renderWaiter(){
   const mine=calls.filter(c=>c.mine&&!c.done).pop();
   sheetIn.innerHTML=`<div class="sh-head"><h3>Llamar al mozo</h3><button data-close>Cerrar</button></div><div class="sh-body">
-  ${mine?`<div class="waiting"><span class="dot"></span><div><b>El mozo ya fue avisado</b>${esc(mine.reason)} · enseguida viene a la Mesa 7</div></div>`:''}
+  ${mine?`<div class="waiting"><span class="dot"></span><div><b>El mozo ya fue avisado</b>${esc(mine.reason)} · enseguida viene al Localizador 14</div></div>`:''}
   ${OPTS.map(([t,d])=>`<button class="opt" data-call="${t}">${t}<small>${d}</small></button>`).join('')}</div>`;
 }
 sheetIn.addEventListener('input',e=>{if(e.target.id==='onote')draftNote=e.target.value;if(e.target.dataset.f)dlv[e.target.dataset.f]=e.target.value});
@@ -1110,12 +1138,18 @@ sheetIn.addEventListener('click',e=>{
     if(dlv.pay==='mp'){sheetIn.innerHTML='<div class="mp"><div class="mplogo">Mercado Pago</div><div class="spin"></div><p>Procesando el pago…<br><small style="opacity:.6">(simulado para la demo)</small></p></div>';setTimeout(()=>placeDelivery(true),1600)}
     else placeDelivery(false);
     return}
+  const mpb=e.target.closest('[data-mpay]');if(mpb){mpay=mpb.dataset.mpay;renderOrder();return}
   if(e.target.closest('[data-confirm]')){
-    const o={no:orderNo++,mesa:'Mesa 7',items:Object.keys(order).map(id=>[id,order[id]]),note:draftNote.trim(),status:0,at:Date.now(),mine:true};
-    sent.push(o);freshOrder=o.no;draftNote='';Object.keys(order).forEach(k=>delete order[k]);autoRun(o);
-    updateOrder();renderOrder();renderRecep();toast(settings.waiter?'Avisamos al mozo: ya viene a tomar tu pedido':'Pedido enviado: ya llegó a la cocina');bump();return}
+    const go=paid=>{const o={no:orderNo++,mesa:'Localizador 14',items:Object.keys(order).map(id=>[id,order[id]]),note:draftNote.trim(),status:0,at:Date.now(),mine:true,paid,pay:paid?'mp':'counter'};
+      sent.push(o);freshOrder=o.no;draftNote='';Object.keys(order).forEach(k=>delete order[k]);autoRun(o);
+      updateOrder();renderOrder();renderRecep();toast(settings.waiter?'Avisamos al mozo: ya viene a tomar tu pedido':paid?'Pago aprobado · pedido #'+o.no+' enviado a la cocina':'Pedido enviado: ya llegó a la cocina');bump()};
+    if(!settings.waiter&&mpay==='mp'){sheetIn.innerHTML='<div class="mp"><div class="mplogo">Mercado Pago</div><div class="spin"></div><p>Procesando el pago…<br><small style="opacity:.6">(simulado para la demo)</small></p></div>';setTimeout(()=>go(true),1600)}
+    else go(false);return}
+  const st=e.target.closest('[data-star]');if(st){const v=+st.dataset.star;if(!rateRec){rateRec={s:v,tags:[],loc:'Localizador 14',at:Date.now(),fresh:true};exp.push(rateRec);bump()}else rateRec.s=v;renderRate();renderExp();return}
+  const tg=e.target.closest('[data-tag]');if(tg&&rateRec){const t=tg.dataset.tag,i=rateRec.tags.indexOf(t);i<0?rateRec.tags.push(t):rateRec.tags.splice(i,1);renderRate();renderExp();return}
+  if(e.target.closest('[data-ratedone]')){wrap.classList.remove('open');toast('¡Gracias! El local ya recibió tu opinión');return}
   const c=e.target.closest('[data-call]');
-  if(c){const cl={mesa:'Mesa 7',reason:c.dataset.call,at:Date.now(),done:false,mine:true};calls.push(cl);freshCall=cl;renderRecep();renderWaiter();toast('Listo, avisamos al mozo');bump()}
+  if(c){const cl={mesa:'Localizador 14',reason:c.dataset.call,at:Date.now(),done:false,mine:true};calls.push(cl);freshCall=cl;renderRecep();renderWaiter();toast('Listo, avisamos al mozo');bump()}
 });
 const toastEl=document.getElementById('toast');
 function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('show'),3200)}
@@ -1126,7 +1160,7 @@ function renderRecep(){
   const live=sent.filter(o=>o.status<3).sort((a,b)=>a.status-b.status||a.at-b.at),done=sent.filter(o=>o.status===3).slice(-3).reverse();
   const dcard=o=>`<div class="ord ${o.no===freshOrder?'new':''} ${o.status===3?'done':''}"><div class="top"><b>#${o.no}<span class="dtag">${ICON.moto}Delivery</span></b><small data-t="${o.at}"></small></div><div class="who"><b>${esc(o.name)}</b>${o.phone?' · '+esc(o.phone):''}<br><span>${esc(o.addr)}${o.ref?' · '+esc(o.ref):''}</span></div><ul>${o.items.map(([id,q])=>`<li><span>${q}×</span>${BY[id].plain}</li>`).join('')}</ul>${o.note?`<div class="nt">“${esc(o.note)}”</div>`:''}${o.coupon?`<span class="cptag">Cupón ${o.coupon} · −${fmt(o.disc)}</span>`:''}<div class="paytag ${o.paid?'ok':''}">${o.paid?`Pagado · Mercado Pago · ${fmt(totOf(o))}`:o.pay==='cash'?`Cobrar ${fmt(totOf(o))} en efectivo`:`Transferencia · verificar ${fmt(totOf(o))}`}</div><div class="ft"><span class="st st${o.status}">${DSTEPS[o.status]}</span><span class="bts">${o.status===0?`<button class="no" data-cancel="${o.no}">Rechazar</button>`:''}${o.status<3?`<button data-adv="${o.no}">${DNEXT[o.status]}</button>`:''}</span></div></div>`;
   const card=o=>isD(o)?dcard(o):mcard(o);
-  const mcard=o=>`<div class="ord ${o.no===freshOrder?'new':''} ${o.status===3?'done':''}"><div class="top"><b>#${o.no} · ${o.mesa}</b><small data-t="${o.at}"></small></div>${o.status===0?`<div class="want">${settings.waiter?`${o.mesa} quiere hacer su pedido · que vaya un mozo`:`${o.mesa} pidió desde el QR · aceptalo para mandarlo a cocina`}</div>`:''}<ul>${o.items.map(([id,q])=>`<li><span>${q}×</span>${BY[id].plain}</li>`).join('')}</ul>${o.note?`<div class="nt">“${esc(o.note)}”</div>`:''}<div class="ft"><span class="st st${o.status}">${STEPS[o.status]}</span><span class="bts">${o.status===0?`<button class="no" data-cancel="${o.no}">Cancelar</button>`:''}${o.status<3?`<button data-adv="${o.no}">${NEXT[o.status]}</button>`:''}</span></div></div>`;
+  const mcard=o=>{const nw=!settings.waiter,sb=subOf(o);return `<div class="ord ${o.no===freshOrder?'new':''} ${o.status===3?'done':''}"><div class="top"><b>#${o.no} · ${o.mesa}${nw?`<span class="dtag">${ICON.phone}Celular</span>`:''}</b><small data-t="${o.at}"></small></div>${o.status===0?`<div class="want">${settings.waiter?`${o.mesa} quiere hacer su pedido · que vaya un mozo`:'Pedido desde el celular · aceptalo para mandarlo a cocina'}</div>`:''}<ul>${o.items.map(([id,q])=>`<li><span>${q}×</span>${BY[id].plain}</li>`).join('')}</ul>${o.note?`<div class="nt">“${esc(o.note)}”</div>`:''}${nw&&o.status===2?`<div class="buzz"><span class="dot"></span>Hacé sonar el ${o.mesa} · ya le avisamos al celular</div>`:''}${nw?`<div class="paytag ${o.paid||o.status===3?'ok':''}">${o.paid?`Pagado · Mercado Pago · ${fmt(sb)}`:o.status===3?`Cobrado en el mostrador · ${fmt(sb)}`:`Cobrar ${fmt(sb)} al retirar`}</div>`:''}<div class="ft"><span class="st st${o.status}">${STEPS[o.status]}</span><span class="bts">${o.status===0?`<button class="no" data-cancel="${o.no}">Cancelar</button>`:''}${o.status<3?`<button data-adv="${o.no}">${nw&&o.status===2&&!o.paid?'Cobrado y retirado':NEXT[o.status]}</button>`:''}</span></div></div>`};
   document.getElementById('orders').innerHTML=live.concat(done).map(card).join('')||'<p class="c-empty">Sin pedidos por ahora.</p>';
   document.getElementById('ordCnt').textContent=live.length?`${live.length} activos`:'';
   const pc=calls.filter(c=>!c.done),dc=calls.filter(c=>c.done).slice(-2).reverse();
@@ -1139,7 +1173,8 @@ function advance(no){const o=sent.find(x=>x.no==no);if(!o||o.status>=3)return;o.
   if(isD(o)&&o.status===2)o.prog=0;
   if(o.mine&&!(!isD(o)&&!settings.waiter&&o.status===2))notify((isD(o)?['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido salió! El repartidor va en camino','Pedido entregado. ¡Buen provecho!']:(settings.waiter?['','El mozo confirmó tu pedido: ya está en preparación','¡Tu pedido va en camino!','Pedido entregado. ¡Buen provecho!']:['','El local aceptó tu pedido: ya lo están preparando','¡Tu pedido está listo! Pasá a retirarlo por el mostrador','Pedido retirado. ¡Buen provecho!']))[o.status]);
   if(sheetMode==='order'&&wrap.classList.contains('open'))renderOrder();
-  if(o.mine&&!isD(o)&&!settings.waiter&&o.status===2)showReady(o)}
+  if(o.mine&&!isD(o)&&!settings.waiter&&o.status===2)showReady(o);
+  if(o.mine&&!isD(o)&&o.status===3&&!o.rated){o.rated=1;hideReady();setTimeout(()=>openRate(o.no),700)}}
 document.getElementById('calls').addEventListener('click',e=>{const b=e.target.closest('[data-ack]');if(!b)return;const c=calls[+b.dataset.ack];c.done=true;if(c===freshCall)freshCall=null;renderRecep();
   if(c.mine)toast('El mozo va en camino a tu mesa');if(sheetMode==='waiter'&&wrap.classList.contains('open'))renderWaiter()});
 setInterval(tickAgo,1000);
@@ -1152,7 +1187,7 @@ function renderComments(note){
   <form class="cform" id="cform"><input id="cin" placeholder="¿Qué te pareció?" maxlength="160" autocomplete="off"><button>Enviar</button></form><div class="note">${note}</div>`;
   document.getElementById('cform').addEventListener('submit',ev=>{ev.preventDefault();const v=document.getElementById('cin').value.trim();if(!v)return;
     if(settings.moderate){pending.push({id:cmFor,text:v});renderMod();renderComments('Gracias. Tu comentario aparece cuando el local lo apruebe.')}
-    else{it.comments.push(['Mesa 7',v,1]);refreshCmCount(cmFor);renderComments('')}
+    else{it.comments.push(['Localizador 14',v,1]);refreshCmCount(cmFor);renderComments('')}
     logEv(cmFor,'comment');renderLive();
   });
 }
@@ -1171,11 +1206,11 @@ function applySettings(){settings.comments=sC.checked;settings.moderate=sM.check
 [sC,sM,sB,sW].forEach(x=>x.addEventListener('change',applySettings));
 function renderMod(){
   const el=document.getElementById('mod');
-  el.innerHTML=pending.length?`<h5>Para aprobar (${pending.length})</h5>`+pending.map((p,i)=>`<div class="pend"><small>Mesa 7 · ${BY[p.id].plain}</small><p>"${esc(p.text)}"</p><div class="bt"><button data-ok="${i}">Publicar</button><button class="no" data-no="${i}">Ocultar</button></div></div>`).join(''):'';
+  el.innerHTML=pending.length?`<h5>Para aprobar (${pending.length})</h5>`+pending.map((p,i)=>`<div class="pend"><small>Localizador 14 · ${BY[p.id].plain}</small><p>"${esc(p.text)}"</p><div class="bt"><button data-ok="${i}">Publicar</button><button class="no" data-no="${i}">Ocultar</button></div></div>`).join(''):'';
 }
 document.getElementById('mod').addEventListener('click',e=>{
   const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
-  if(ok){const p=pending.splice(+ok.dataset.ok,1)[0];BY[p.id].comments.push(['Mesa 7',p.text,1]);refreshCmCount(p.id);renderMod()}
+  if(ok){const p=pending.splice(+ok.dataset.ok,1)[0];BY[p.id].comments.push(['Localizador 14',p.text,1]);refreshCmCount(p.id);renderMod()}
   if(no){pending.splice(+no.dataset.no,1);renderMod()}
 });
 
@@ -1190,7 +1225,7 @@ function renderLive(){
   const myAdds=ITEMS.reduce((a,i)=>a+sess[i.id].adds,0);
   const scans=HOURS.reduce((a,h)=>a+h[1],0)+1;
   // live pill
-  const who=mode==='mesa'?'Mesa 7':'Un cliente en la web';document.getElementById('liveH').textContent=mode==='mesa'?'Mesa 7 · en vivo':'Cliente web · en vivo';document.getElementById('liveTxt').textContent=activeId?`${who} está mirando: ${BY[activeId].plain} · ${secs(sess[activeId].cur/1000)}`:`${who} abrió la carta`;
+  const who=mode==='mesa'?'Localizador 14':'Un cliente en la web';document.getElementById('liveH').textContent=mode==='mesa'?'Localizador 14 · en vivo':'Cliente web · en vivo';document.getElementById('liveTxt').textContent=activeId?`${who} está mirando: ${BY[activeId].plain} · ${secs(sess[activeId].cur/1000)}`:`${who} abrió la carta`;
   // kpis
   document.getElementById('kpis').innerHTML=`
    <div class="kpi"><small>Visitas a la carta hoy</small><b>${scans}</b><span><i>+1</i> vos, ahora</span></div>
@@ -1215,12 +1250,12 @@ function renderLive(){
   const at=ITEMS.map(i=>{const s=sess[i.id];return{i,score:i.seed.avg*i.seed.views+s.ms/1000+(i.seed.likes+(s.liked?1:0))*6}}).sort((a,b)=>b.score-a.score).slice(0,4);
   document.getElementById('attn').innerHTML=at.map((r,k)=>{const s=sess[r.i.id];return`<div class="li"><span class="rk">${k+1}</span><div class="tx">${r.i.plain}<small>${Math.round((r.i.seed.avg*r.i.seed.views+s.ms/1000)/60)} min mirado hoy · ${r.i.seed.likes+(s.liked?1:0)} me gusta</small></div></div>`}).join('');
   // almost
-  const live=[];ITEMS.forEach(i=>{const s=sess[i.id];if(s.removes)live.push(`<div class="li live-ev"><span class="rk">•</span><div class="tx">${i.plain}<small>Mesa 7 lo agregó y lo sacó del pedido</small></div></div>`);else if(s.long&&!order[i.id])live.push(`<div class="li live-ev"><span class="rk">•</span><div class="tx">${i.plain}<small>Mesa 7 lo miró ${secs(s.ms/1000)} y no lo pidió</small></div></div>`)});
+  const live=[];ITEMS.forEach(i=>{const s=sess[i.id];if(s.removes)live.push(`<div class="li live-ev"><span class="rk">•</span><div class="tx">${i.plain}<small>Localizador 14 lo agregó y lo sacó del pedido</small></div></div>`);else if(s.long&&!order[i.id])live.push(`<div class="li live-ev"><span class="rk">•</span><div class="tx">${i.plain}<small>Localizador 14 lo miró ${secs(s.ms/1000)} y no lo pidió</small></div></div>`)});
   const al=[...ITEMS].sort((a,b)=>b.seed.removes-a.seed.removes).slice(0,Math.max(1,4-live.length));
   document.getElementById('almost').innerHTML=live.slice(0,3).join('')+al.map(i=>`<div class="li"><span class="rk">↩</span><div class="tx">${i.plain}<small>Agregado y sacado ${i.seed.removes} veces hoy</small></div><span class="x">${Math.round(i.seed.removes/(i.seed.adds+i.seed.removes)*100)}%</span></div>`).join('');
   // top ordered
   const tp=ITEMS.map(i=>({i,n:i.seed.adds+sess[i.id].adds})).sort((a,b)=>b.n-a.n).slice(0,4);
-  document.getElementById('top').innerHTML=tp.map((r,k)=>`<div class="li"><span class="rk">${k+1}</span><div class="tx">${r.i.plain}<small>${fmt(r.i.price)}${sess[r.i.id].adds?' · <b style="color:var(--ember)">+1 Mesa 7</b>':''}</small></div><b>${r.n}</b></div>`).join('');
+  document.getElementById('top').innerHTML=tp.map((r,k)=>`<div class="li"><span class="rk">${k+1}</span><div class="tx">${r.i.plain}<small>${fmt(r.i.price)}${sess[r.i.id].adds?' · <b style="color:var(--ember)">+1 Localizador 14</b>':''}</small></div><b>${r.n}</b></div>`).join('');
   // hours
   const hr=new Date().getHours();const hm=Math.max(...HOURS.map(h=>h[1]))+1;
   document.getElementById('hours').innerHTML=HOURS.map(h=>{const v=h[1]+(h[0]===hr?1:0);return`<div class="hc ${h[0]===hr?'cur':''}"><b>${v}</b><i style="height:${v/hm*100}%"></i><span>${h[0]}h</span></div>`}).join('');
@@ -1341,7 +1376,7 @@ function placeSheet(){const t=(view==='web'&&mqDesk.matches)?site:screen;if(wrap
 function setView(v){if(v==='panel'&&!logged)v='acceso';view=v;['web','mesa','panel','demo','acceso'].forEach(x=>document.body.classList.toggle('v-'+x,x===v));document.body.classList.toggle('desk',mqDesk.matches);
   if(v!=='demo'){document.body.classList.remove('view-panel');document.querySelectorAll('.tabs button').forEach((x,i)=>x.classList.toggle('on',i===0))}
   if(v==='web')setMode('delivery');if(v==='mesa')setMode('mesa');
-  document.getElementById('hint').textContent=v==='mesa'?'Así se ve al escanear el QR de la mesa':'Deslizá la carta y mirá cómo se llena el panel →';
+  document.getElementById('hint').textContent=v==='mesa'?'Así se ve al escanear el localizador':'Deslizá la carta y mirá cómo se llena el panel →';
   placeSheet();document.querySelectorAll('.vsw [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='acceso'?'panel':v)));document.getElementById('vsw').classList.remove('open');
   requestAnimationFrame(sizeAll);window.scrollTo(0,0)}
 mqDesk.addEventListener('change',()=>setView(view));
@@ -1352,9 +1387,9 @@ document.querySelector('.vsw-m').addEventListener('click',e=>{const a=e.target.c
 const scanEl=document.getElementById('scan'),pushEl=document.getElementById('push'),readyEl=document.getElementById('readyScr');let scanT=[];
 function stopScan(){scanT.forEach(clearTimeout);scanT=[];scanEl.className='scan'}
 function playScan(){stopScan();if(!document.body.classList.contains('desk')&&!mqDesk.matches)return;
-  const tx=document.getElementById('scanTx');tx.innerHTML='Apuntá la cámara al QR de la mesa<small>Sin descargar ninguna app</small>';
+  const tx=document.getElementById('scanTx');tx.innerHTML='Apuntá la cámara al QR del localizador<small>Sin descargar ninguna app</small>';
   requestAnimationFrame(()=>scanEl.className='scan run');
-  scanT.push(setTimeout(()=>{scanEl.className='scan run found';tx.innerHTML='¡QR encontrado!<small>Mesa 7</small>'},2500));
+  scanT.push(setTimeout(()=>{scanEl.className='scan run found';tx.innerHTML='¡QR encontrado!<small>Localizador 14</small>'},2500));
   scanT.push(setTimeout(openScan,4700))}
 function openScan(){if(!scanEl.classList.contains('run'))return;scanT.forEach(clearTimeout);scanT=[];scanEl.classList.add('out');scanT.push(setTimeout(()=>scanEl.className='scan',450))}
 document.getElementById('scanPop').addEventListener('click',openScan);
@@ -1364,7 +1399,7 @@ function notify(t){if(view==='web'&&mqDesk.matches){toast(t);return}
   document.getElementById('pushT').textContent=t;pushEl.classList.add('show');clearTimeout(pushT);pushT=setTimeout(()=>pushEl.classList.remove('show'),4200);
   chime();if(navigator.vibrate)try{navigator.vibrate([180,90,180])}catch(e){}}
 let readyNo=null;
-function showReady(o){readyNo=o.no;notify('¡Tu pedido #'+o.no+' está listo! Pasá a retirarlo');
+function showReady(o){readyNo=o.no;document.getElementById('rsTxt').textContent=o.paid?'Ya está pago. Pasá por el mostrador y mostrá este número.':'Pasá por el mostrador, pagás '+fmt(subOf(o))+' y retirás.';document.getElementById('rsLoc').textContent='Tu localizador '+String(o.mesa||'').replace(/\D/g,'')+' también está sonando';notify('¡Tu pedido #'+o.no+' está listo! Pasá a retirarlo');
   setTimeout(()=>{if(readyNo!==o.no)return;document.getElementById('rsNo').textContent='#'+o.no;wrap.classList.remove('open');readyEl.classList.add('show')},900)}
 function hideReady(){readyNo=null;readyEl.classList.remove('show')}
 document.getElementById('rsOk').addEventListener('click',()=>{const no=readyNo;hideReady();if(no)advance(no)});
@@ -1393,6 +1428,22 @@ function renderUps(flash){const a=document.getElementById('upAmt');a.textContent
   const best=Object.entries(ups.top).sort((x,y)=>y[1]-x[1])[0];const [bp,bi]=best[0].split('|');
   document.getElementById('upStats').innerHTML='<div><small>Sugerencias mostradas</small><b>'+ups.shown+'</b><em>hoy, en la carta</em></div><div><small>Las aceptaron</small><b>'+ups.acc+'</b><em>'+Math.round(ups.acc/ups.shown*100)+'% de las veces</em></div><div><small>La que más funciona</small><b style="font-size:15px">'+BY[bp].plain+'</b><em>con '+BY[bi].plain+'</em></div>'}
 renderUps();
+/* ---------- localizador: pago y opiniones ---------- */
+var mpay='mp';settings.counterPay=true;
+function payPick(){if(!settings.counterPay)mpay='mp';return '<h5 class="shsub">¿Cómo pagás?</h5><button class="pay '+(mpay==='mp'?'on':'')+'" data-mpay="mp"><i></i><span>Mercado Pago<small>Pagás ahora y te olvidás</small></span></button>'+(settings.counterPay?'<button class="pay '+(mpay==='counter'?'on':'')+'" data-mpay="counter"><i></i><span>En el mostrador<small>Pagás cuando retirás</small></span></button>':'')}
+document.getElementById('s-counter').addEventListener('change',e=>{settings.counterPay=e.target.checked;if(!settings.counterPay)mpay='mp';if(sheetMode==='order'&&wrap.classList.contains('open')&&mode==='mesa')renderOrder()});
+const exp=[{s:5,tags:['Buena atención'],loc:'Localizador 6',at:Date.now()-47*60000},{s:4,tags:['Tardó un poco'],loc:'Localizador 11',at:Date.now()-31*60000},{s:5,tags:['Rápido','Muy rico'],loc:'Localizador 3',at:Date.now()-12*60000}];
+const EXPBASE={n:33,sum:158};const TAGS=['Muy rico','Rápido','Buena atención','Tardó un poco','Llegó frío'];
+let rateRec=null;
+function openRate(no){sheetMode='rate';rateRec=null;renderRate();wrap.classList.add('open')}
+function renderRate(){const v=rateRec?rateRec.s:0;
+  sheetIn.innerHTML='<div class="sh-head"><h3>¿Cómo estuvo todo?</h3><button data-close>Cerrar</button></div><div class="sh-body"><p class="rate-sub">Tu opinión le llega directo al local</p><div class="rate-stars">'+[1,2,3,4,5].map(i=>'<button data-star="'+i+'" class="'+(i<=v?'on':'')+'" aria-label="'+i+' estrellas">★</button>').join('')+'</div>'+(rateRec?'<div class="rate-tags">'+TAGS.map(t=>'<button data-tag="'+t+'" class="'+(rateRec.tags.includes(t)?'on':'')+'">'+t+'</button>').join('')+'</div>':'')+'</div>'+(rateRec?'<button class="cta" data-ratedone>Enviar opinión</button>':'')}
+const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+function renderExp(){const n=EXPBASE.n+exp.length,sum=EXPBASE.sum+exp.reduce((a,r)=>a+r.s,0),avg=sum/n;
+  document.getElementById('expAvg').textContent=avg.toFixed(1).replace('.',',');document.getElementById('expStars').innerHTML=stars(Math.round(avg));
+  document.getElementById('expN').textContent=n+' opiniones hoy';const f=exp.filter(r=>r.fresh).length;document.getElementById('expCnt').textContent=f?'+'+f+' nueva'+(f>1?'s':''):'';
+  document.getElementById('expList').innerHTML=exp.slice().reverse().slice(0,4).map(r=>'<div class="exr '+(r.fresh?'new':'')+'"><span class="st5">'+stars(r.s)+'</span><div class="tx"><b>'+r.loc+'</b>'+(r.tags.length?' · '+r.tags.join(', '):'')+'<small data-t="'+r.at+'"></small></div></div>').join('');tickAgo()}
+renderExp();
 /* ---------- carta en portugués ---------- */
 const PT={
 'Plaza de comidas':'Praça de alimentação','· Plaza de comidas':'· Praça de alimentação','Mirá la carta,':'Veja o cardápio,','pedí desde tu mesa':'peça da sua mesa',
@@ -1427,16 +1478,16 @@ const PT={
 '¡Llegó tu pedido! Buen provecho':'Seu pedido chegou! Bom apetite','Pedido enviado: ya llegó a la cocina':'Pedido enviado: já chegou na cozinha',
 'El local canceló el pedido. Acercate al mostrador si fue un error.':'O restaurante cancelou o pedido. Vá ao balcão se foi um engano.','El local no pudo tomar tu pedido. Si pagaste, se te devuelve.':'O restaurante não conseguiu aceitar seu pedido. Se você pagou, será devolvido.',
 'Tu número de pedido':'Seu número de pedido','¡Tu pedido está listo!':'Seu pedido está pronto!','Pasá a retirarlo por el mostrador y mostrá este número.':'Retire no balcão e mostre este número.','Ya lo retiré':'Já retirei','Seguir mirando la carta':'Continuar vendo o cardápio','ahora':'agora',
-'Apuntá la cámara al QR de la mesa':'Aponte a câmera para o QR da mesa','Sin descargar ninguna app':'Sem baixar nenhum app','¡QR encontrado!':'QR encontrado!','Carta digital · Mesa 7':'Cardápio digital · Mesa 7','Escaneá, mirá la carta y pedí':'Escaneie, veja o cardápio e peça',
+'Apuntá la cámara al QR del localizador':'Aponte a câmera para o QR do localizador','Sin descargar ninguna app':'Sem baixar nenhum app','¡QR encontrado!':'QR encontrado!','Carta digital · Localizador 14':'Cardápio digital · Localizador 14','Escaneá, mirá la carta y pedí':'Escaneie, veja o cardápio e peça',
 'Horarios':'Horários','Abierto ahora':'Aberto agora','Cerrado ahora':'Fechado agora','Lunes':'Segunda','Martes':'Terça','Miércoles':'Quarta','Jueves':'Quinta','Viernes':'Sexta','Almuerzos':'Almoços','Meriendas':'Lanches','Cenas':'Jantares','20:00 – cierre':'20:00 – fechamento',
-'¿Le sumás algo?':'Quer adicionar algo?','No, gracias':'Não, obrigado',
-'Carta':'Cardápio','Nosotros':'Sobre nós','Escaneá el QR de tu mesa, elegí con fotos y mandá el pedido directo a la cocina. Te avisamos en el celular cuando está listo. También hacemos delivery.':'Escaneie o QR da sua mesa, escolha pelas fotos e mande o pedido direto para a cozinha. Avisamos no celular quando estiver pronto. Também fazemos delivery.',
+'¿Le sumás algo?':'Quer adicionar algo?','Escaneá y pedí más sin hacer fila':'Escaneie e peça mais sem fila','Pagás ahora y te olvidás':'Paga agora e pronto','En el mostrador':'No balcão','Pagás cuando retirás':'Paga quando retirar','Enviar pedido · pagás al retirar':'Enviar pedido · paga ao retirar','Va directo a la cocina. Te avisamos en el celular y suena tu localizador.':'Vai direto para a cozinha. Avisamos no celular e seu localizador toca.','Ya está pago. Pasá por el mostrador y mostrá este número.':'Já está pago. Vá ao balcão e mostre este número.','¿Cómo estuvo todo?':'Como foi tudo?','Tu opinión le llega directo al local':'Sua opinião chega direto ao restaurante','Muy rico':'Muito gostoso','Rápido':'Rápido','Buena atención':'Bom atendimento','Tardó un poco':'Demorou um pouco','Llegó frío':'Chegou frio','Enviar opinión':'Enviar opinião','¡Gracias! El local ya recibió tu opinión':'Obrigado! O restaurante já recebeu sua opinião','No, gracias':'Não, obrigado',
+'Carta':'Cardápio','Nosotros':'Sobre nós','Escaneá el QR de tu localizador, elegí con fotos y pedí sin hacer fila. Cuando está listo te avisamos en el celular y suena tu localizador. También hacemos delivery.':'Escaneie o QR do seu localizador, escolha pelas fotos e peça sem fila. Quando estiver pronto, avisamos no celular e seu localizador toca. Também fazemos delivery.',
 'TU LOCAL · TU LOGO ACÁ · CARTA DIGITAL · PEDÍ DESDE LA MESA ·':'TU LOCAL · SEU LOGO AQUI · CARDÁPIO DIGITAL · PEÇA DA MESA ·','Tu slogan acá':'Seu slogan aqui','TU SLOGAN':'SEU SLOGAN',
 'La':'O','carta':'cardápio','nosotros':'nós','y ubicación':'e localização','Acá va la historia de tu local: qué cocinan, desde cuándo y qué los hace distintos. Un texto corto y cálido, para que el cliente sienta que ya los conoce antes de sentarse a la mesa.':'Aqui vai a história do seu restaurante: o que cozinham, desde quando e o que os torna diferentes. Um texto curto e caloroso, para o cliente sentir que já os conhece antes de sentar à mesa.',
 'Pedí desde la mesa':'Peça da mesa','Delivery a tu casa':'Delivery na sua casa','Listo':'Pronto','Te avisamos al celular':'Avisamos no celular','· Demo de propuesta':'· Demo de proposta','Dejá tu comentario':'Deixe seu comentário','Delivery pausado':'Delivery pausado',
 'Llamar al mozo':'Chamar o garçom','Tengo una consulta':'Tenho uma dúvida','Sobre un plato, ingredientes o alergias':'Sobre um prato, ingredientes ou alergias','Traer la cuenta':'Trazer a conta','Efectivo, débito o crédito':'Dinheiro, débito ou crédito','Necesito algo más':'Preciso de algo mais','Cubiertos, servilletas, hielo, pan…':'Talheres, guardanapos, gelo, pão…','Listo, avisamos al mozo':'Pronto, avisamos o garçom','El mozo va en camino a tu mesa':'O garçom está indo até a sua mesa'
 };
-const PTSUB=[['Plaza de comidas','Praça de alimentação'],['Empanadas caseras','Empanadas caseiras'],['Vacío a la parrilla','Vazio na grelha'],['Pollo a la brasa','Frango na brasa'],['Chivito al pan','Chivito no pão'],['Hamburguesa de la casa','Hambúrguer da casa'],['Pizza margarita','Pizza marguerita'],['Ravioles con tuco','Ravioli ao sugo'],['Ñoquis con burrata','Nhoque com burrata'],['Lasaña de carne','Lasanha de carne'],['Helado artesanal','Sorvete artesanal'],['Brownie con helado','Brownie com sorvete'],['Cerveza artesanal','Cerveja artesanal'],['Asado de tira','Costela na brasa'],['Parrillada para dos','Parrillada para dois'],['Chorizo y morcilla','Linguiça e morcela'],['Pamplona de cerdo','Pamplona de porco'],['Chivito al plato','Chivito no prato'],['Flan casero','Pudim caseiro'],['Panqueques con dulce','Panquecas com doce de leite'],['Tannat de la casa','Tannat da casa'],['Limonada con menta','Limonada com hortelã'],['Papas fritas','Batata frita'],['Ensalada mixta','Salada mista'],['Café espresso','Café expresso'],['Entraña','Fraldinha'],
+const PTSUB=[['Pagado en el mostrador','Pago no balcão'],['al retirar en el mostrador','ao retirar no balcão'],['Plaza de comidas','Praça de alimentação'],['Empanadas caseras','Empanadas caseiras'],['Vacío a la parrilla','Vazio na grelha'],['Pollo a la brasa','Frango na brasa'],['Chivito al pan','Chivito no pão'],['Hamburguesa de la casa','Hambúrguer da casa'],['Pizza margarita','Pizza marguerita'],['Ravioles con tuco','Ravioli ao sugo'],['Ñoquis con burrata','Nhoque com burrata'],['Lasaña de carne','Lasanha de carne'],['Helado artesanal','Sorvete artesanal'],['Brownie con helado','Brownie com sorvete'],['Cerveza artesanal','Cerveja artesanal'],['Asado de tira','Costela na brasa'],['Parrillada para dos','Parrillada para dois'],['Chorizo y morcilla','Linguiça e morcela'],['Pamplona de cerdo','Pamplona de porco'],['Chivito al plato','Chivito no prato'],['Flan casero','Pudim caseiro'],['Panqueques con dulce','Panquecas com doce de leite'],['Tannat de la casa','Tannat da casa'],['Limonada con menta','Limonada com hortelã'],['Papas fritas','Batata frita'],['Ensalada mixta','Salada mista'],['Café espresso','Café expresso'],['Entraña','Fraldinha'],
  ['Pagado con Mercado Pago','Pago com Mercado Pago'],['Pago por transferencia','Pagamento por transferência'],['en efectivo al recibir','em dinheiro ao receber'],['Pagás','Você paga'],['de descuento','de desconto'],['Cupón','Cupom'],['El mozo ya fue avisado','O garçom já foi avisado'],['enseguida viene a la','já vem até a']];
 const T=x=>trText(x);
 const PTRX=[
@@ -1449,6 +1500,7 @@ const PTRX=[
  [/^Lo están preparando · llega en unos (\d+) min$/,'Estão preparando · chega em uns $1 min'],[/^El repartidor va en camino · llega en (\d+) min$/,'O entregador está a caminho · chega em $1 min'],
  [/^¡Tu pedido #(\d+) está listo! Pasá a retirarlo$/,'Seu pedido #$1 está pronto! Pode retirar'],[/^Pago aprobado · pedido #(\d+) recibido$/,'Pagamento aprovado · pedido #$1 recebido'],[/^Pedido #(\d+) recibido$/,'Pedido #$1 recebido'],
  [/^(.+) agregado a tu pedido$/,'$1 adicionado ao seu pedido'],[/^Va perfecto con (.+)$/,'Combina perfeito com $1'],[/^(\d+) comentarios?$/,(m,n)=>n+(n==='1'?' comentário':' comentários')],
+ [/^Pasá por el mostrador, pagás (.+) y retirás\.$/,'Vá ao balcão, pague $1 e retire.'],[/^Tu localizador (\d+) también está sonando$/,'Seu localizador $1 também está tocando'],[/^Pago aprobado · pedido #(\d+) enviado a la cocina$/,'Pagamento aprovado · pedido #$1 enviado para a cozinha'],
  [/^Tu pedido · (.+)$/,'Seu pedido · $1'],[/^Cupón (.+)$/,'Cupom $1']];
 let lang='es';
 function sub(x){for(const [a,b] of PTSUB)x=x.split(a).join(b);return x}
